@@ -1,0 +1,56 @@
+{
+ "_how_to": [
+  "These appear on the Collaborators page (collaborators.html). Add one block per person or brand, then run: python build.py",
+  "Only add people or brands who are happy to be shown. A review is optional; if you add one, use their own words.",
+  "Put their photo or logo in assets/clients/ (square, at least 200x200 px). No image? Their initials are shown.",
+  "kind: youtube | creator | business | person",
+  "image_style: photo (round crop, for faces and channel avatars) | logo (shown whole on white)",
+  "made: one short line on what we made together. work: a link to that work on this site, e.g. work.html#ads",
+  "Optional: review, reviewer, reviewer_role, source, source_url, link, link_label, service, kind_label"
+ ],
+ "_example": {
+  "name": "Channel or business name",
+  "kind": "youtube",
+  "image": "assets/clients/channel-name.jpg",
+  "image_style": "photo",
+  "link": "https://www.youtube.com/@channelname",
+  "review": "Their review, word for word.",
+  "reviewer": "Person who wrote it",
+  "reviewer_role": "Founder",
+  "source": "Google review",
+  "source_url": "https://...",
+  "service": "video"
+ },
+ "clients": [
+  {
+   "name": "Cool Breeze Air",
+   "kind": "business",
+   "kind_label": "Home appliances",
+   "image": "assets/clients/cool-breeze-air.png",
+   "image_style": "logo",
+   "made": "Product ads, brand film, brand song and social posters",
+   "work": "work.html#ads",
+   "service": "video"
+  },
+  {
+   "name": "Grace International",
+   "kind": "business",
+   "kind_label": "Education & recruitment",
+   "image": "assets/clients/grace-international.png",
+   "image_style": "logo",
+   "made": "20-year anniversary film, company timeline and investment pitch graphics",
+   "work": "work.html#editing",
+   "service": "video"
+  },
+  {
+   "name": "Ankit Science Classes",
+   "kind": "business",
+   "kind_label": "Education",
+   "link": "https://ankit-scienceclasses.netlify.app/",
+   "link_label": "Visit website",
+   "made": "Student website with login and registration",
+   "work": "work.html#sites",
+   "service": "web"
+  }
+ ]
+}

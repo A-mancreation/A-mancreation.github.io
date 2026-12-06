@@ -1,0 +1,233 @@
+{
+ "_how_to": [
+  "One entry per video. Previews live in assets/v/SLUG.mp4 and SLUG.jpg.",
+  "Paste the YouTube link into 'youtube' and run: python build.py. Without a link, the 720p copy in assets/v/SLUG-full.mp4 plays (or only the preview, if that file is missing).",
+  "category: Ads | Talking head | Faceless documentary | Video editing | Vlogs",
+  "shape: 9:16 | 4:5 | 3:4 | 16:9",
+  "also: extra filter, e.g. audio shows the video under Brand songs & audio too"
+ ],
+ "videos": [
+  {
+   "slug": "cb-brand-film",
+   "title": "Cool Breeze Air: Brand Film",
+   "category": "Ads",
+   "shape": "16:9",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "cb-music-video",
+   "title": "Cool Breeze Air: Brand Music Video",
+   "category": "Ads",
+   "shape": "16:9",
+   "youtube": "",
+   "client": "Cool Breeze Air",
+   "also": "audio"
+  },
+  {
+   "slug": "cb-yeti",
+   "title": "Cool Breeze Air: The Yeti",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "cb-hitachi-ac",
+   "title": "Hitachi Air Conditioner",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "cb-hitachi-fridge",
+   "title": "Hitachi Refrigerator",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "cb-hitachi-washer",
+   "title": "Hitachi Washing Machine",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "cb-godrej-eon-valor",
+   "title": "Godrej Eon Valor Refrigerator",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "cb-godrej-washer",
+   "title": "Godrej Washing Machine",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "cb-godrej-combo",
+   "title": "Godrej Combo Offer",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "cb-tcl-dashain",
+   "title": "TCL Dashain Combo Offer",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "cb-hiring",
+   "title": "Cool Breeze Air: We're Hiring",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": "",
+   "client": "Cool Breeze Air"
+  },
+  {
+   "slug": "wellness-store",
+   "title": "Wellness Store Ad",
+   "category": "Ads",
+   "shape": "9:16",
+   "youtube": ""
+  },
+  {
+   "slug": "th-gym-motivation",
+   "title": "Gym Motivation",
+   "category": "Talking head",
+   "shape": "16:9",
+   "youtube": ""
+  },
+  {
+   "slug": "th-4gpa-intro",
+   "title": "The Secret of 4 GPA: Intro",
+   "category": "Talking head",
+   "shape": "16:9",
+   "youtube": ""
+  },
+  {
+   "slug": "th-5-books",
+   "title": "5 Books on Nepali Politics",
+   "category": "Talking head",
+   "shape": "4:5",
+   "youtube": ""
+  },
+  {
+   "slug": "th-homework",
+   "title": "Children's Homework",
+   "category": "Talking head",
+   "shape": "4:5",
+   "youtube": ""
+  },
+  {
+   "slug": "th-bahanabaji",
+   "title": "Bahanabaji",
+   "category": "Talking head",
+   "shape": "4:5",
+   "youtube": ""
+  },
+  {
+   "slug": "th-financial-planning",
+   "title": "Financial Planning",
+   "category": "Talking head",
+   "shape": "4:5",
+   "youtube": ""
+  },
+  {
+   "slug": "th-syndicate",
+   "title": "Syndicate",
+   "category": "Talking head",
+   "shape": "4:5",
+   "youtube": ""
+  },
+  {
+   "slug": "th-interview",
+   "title": "Education Interview Edit",
+   "category": "Talking head",
+   "shape": "3:4",
+   "youtube": ""
+  },
+  {
+   "slug": "doc-nepal-colonisation",
+   "title": "Nepal and Colonisation",
+   "category": "Faceless documentary",
+   "shape": "16:9",
+   "youtube": ""
+  },
+  {
+   "slug": "doc-what-is-ai",
+   "title": "What Is AI?",
+   "category": "Faceless documentary",
+   "shape": "16:9",
+   "youtube": ""
+  },
+  {
+   "slug": "doc-what-if-nepal-1",
+   "title": "What If Nepal? Episode 1",
+   "category": "Faceless documentary",
+   "shape": "3:4",
+   "youtube": ""
+  },
+  {
+   "slug": "doc-what-if-nepal-2",
+   "title": "What If Nepal? Episode 2",
+   "category": "Faceless documentary",
+   "shape": "3:4",
+   "youtube": ""
+  },
+  {
+   "slug": "doc-2036-dream-or-trap",
+   "title": "2036: Dream or Trap?",
+   "category": "Faceless documentary",
+   "shape": "9:16",
+   "youtube": ""
+  },
+  {
+   "slug": "ed-grace-20-years",
+   "title": "Grace International: 20 Years",
+   "category": "Video editing",
+   "shape": "16:9",
+   "youtube": ""
+  },
+  {
+   "slug": "ed-grace-timeline",
+   "title": "Grace International Timeline 2006–2026",
+   "category": "Video editing",
+   "shape": "16:9",
+   "youtube": ""
+  },
+  {
+   "slug": "ed-investment-pitch",
+   "title": "Investment Pitch Motion Graphics",
+   "category": "Video editing",
+   "shape": "16:9",
+   "youtube": ""
+  },
+  {
+   "slug": "ed-odyssey-event",
+   "title": "Odyssey Event Highlights",
+   "category": "Vlogs",
+   "shape": "16:9",
+   "youtube": ""
+  },
+  {
+   "slug": "ed-beat-sync",
+   "title": "Beat-Sync Aesthetic Edit",
+   "category": "Vlogs",
+   "shape": "16:9",
+   "youtube": ""
+  }
+ ]
+}
