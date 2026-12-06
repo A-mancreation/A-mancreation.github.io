@@ -578,7 +578,7 @@ KIND ={"youtube": ("YouTube channel", "Visit channel"), "creator": ("Creator", "
 def client_avatar(c, big=False):
     name = c["name"]
     if c.get("image"):
-        style = "logo" if c.get("image_style") == "logo" else "photo"   # logos sit on white, uncropped
+        style = c.get("image_style") if c.get("image_style") in ("logo", "logo-dark", "photo") else "photo"   # logos sit uncropped on light or dark tile
         return f'<span class="cl-av {style}"><img src="{e(c["image"])}" alt="" width="96" height="96" loading="lazy"></span>'
     initials = "".join(w[0] for w in re.findall(r"[A-Za-z0-9]+", name)[:2]).upper() or name[:1]
     hue = sum(map(ord, name)) * 47 % 360

@@ -4,7 +4,7 @@
   "Only add people or brands who are happy to be shown. A review is optional; if you add one, use their own words.",
   "Put their photo or logo in assets/clients/ (square, at least 200x200 px). No image? Their initials are shown.",
   "kind: youtube | creator | business | person",
-  "image_style: photo (round crop, for faces and channel avatars) | logo (shown whole on white)",
+  "image_style: photo (round crop, for faces and channel avatars) | logo (shown whole on white) | logo-dark (shown whole on dark tile for light logos)",
   "made: one short line on what we made together. work: a link to that work on this site, e.g. work.html#ads",
   "Optional: review, reviewer, reviewer_role, source, source_url, link, link_label, service, kind_label"
  ],
@@ -38,8 +38,142 @@
    "kind_label": "Education & recruitment",
    "image": "assets/clients/grace-international.png",
    "image_style": "logo",
+   "link": "https://graceintlgroup.com",
+   "link_label": "Visit website",
    "made": "20-year anniversary film, company timeline and investment pitch graphics",
    "work": "work.html#editing",
+   "service": "video"
+  },
+  {
+   "name": "Maxell Computer",
+   "kind": "business",
+   "kind_label": "Technology & computer retail",
+   "image": "assets/clients/maxell-computer.png",
+   "image_style": "logo",
+   "link": "https://maxell.com.np",
+   "link_label": "Visit website",
+   "made": "Promotional video and commercial content",
+   "service": "video"
+  },
+  {
+   "name": "Mero Shopping",
+   "kind": "business",
+   "kind_label": "E-commerce & online retail",
+   "image": "assets/clients/mero-shopping.jpg",
+   "image_style": "logo",
+   "link": "https://www.meroshopping.com",
+   "link_label": "Visit website",
+   "made": "Marketing AI video production",
+   "service": "video"
+  },
+  {
+   "name": "Nimbuzz",
+   "kind": "business",
+   "kind_label": "Digital messaging platform",
+   "image": "assets/clients/nimbuzz.png",
+   "image_style": "logo",
+   "link": "https://www.nimbuzz.com",
+   "link_label": "Visit website",
+   "made": "Video editing and promotional content",
+   "service": "video"
+  },
+  {
+   "name": "Mantrini Media",
+   "kind": "business",
+   "kind_label": "Creative media agency",
+   "image": "assets/clients/mantrini-media.svg",
+   "image_style": "logo-dark",
+   "link": "https://www.mantrinimedia.com",
+   "link_label": "Visit website",
+   "made": "Commercial video editing and post-production",
+   "service": "video"
+  },
+  {
+   "name": "Morikoh Co., Ltd.",
+   "kind": "business",
+   "kind_label": "HR & staffing services",
+   "image": "assets/clients/morikoh.png",
+   "image_style": "logo",
+   "link": "https://morikoh.jp/",
+   "link_label": "Visit website",
+   "made": "Video editing and digital content",
+   "service": "video"
+  },
+  {
+   "name": "Swaadilo Foods",
+   "kind": "business",
+   "kind_label": "Artisanal food & spices",
+   "image": "assets/clients/swaadilo-foods.png",
+   "image_style": "photo",
+   "link": "https://swaadilo.com",
+   "link_label": "Visit website",
+   "made": "Promotional video editing",
+   "service": "video"
+  },
+  {
+   "name": "Dynamic Life Success",
+   "kind": "business",
+   "kind_label": "Wellness & lifestyle store",
+   "image": "assets/clients/dynamic-life-success.jpg",
+   "image_style": "logo",
+   "link": "https://dynamiclifesuccess.com/",
+   "link_label": "Visit website",
+   "made": "Promotional video and online store content",
+   "service": "video"
+  },
+  {
+   "name": "Gaadi Nepal",
+   "kind": "youtube",
+   "kind_label": "Automotive digital media",
+   "image": "assets/clients/gaadi-nepal.jpg",
+   "image_style": "photo",
+   "link": "https://www.youtube.com/@GaadiNepal",
+   "link_label": "Visit channel",
+   "made": "YouTube video editing and digital media content",
+   "service": "creator"
+  },
+  {
+   "name": "Khoj Era",
+   "kind": "youtube",
+   "kind_label": "Educational YouTube channel",
+   "image": "assets/clients/khoj-era.jpg",
+   "image_style": "photo",
+   "link": "https://www.youtube.com/@khojera",
+   "link_label": "Visit channel",
+   "made": "YouTube video editing and research-based explainers",
+   "service": "creator"
+  },
+  {
+   "name": "Mahesh Bhandari",
+   "kind": "creator",
+   "kind_label": "Podcast & digital creator",
+   "image": "assets/clients/mahesh-bhandari.jpg",
+   "image_style": "photo",
+   "link": "https://www.youtube.com/@maheshbhandaripodcast",
+   "link_label": "Visit channel",
+   "made": "Podcast reels, YouTube Shorts and TikTok video editing",
+   "service": "creator"
+  },
+  {
+   "name": "Deep Wild",
+   "kind": "youtube",
+   "kind_label": "Wildlife documentary channel",
+   "image": "assets/clients/deep-wild.jpg",
+   "image_style": "photo",
+   "link": "https://www.youtube.com/@DeepWild-l3h",
+   "link_label": "Visit channel",
+   "made": "YouTube documentary editing and post-production",
+   "service": "creator"
+  },
+  {
+   "name": "Lekali RaY Films",
+   "kind": "creator",
+   "kind_label": "Independent film studio",
+   "image": "assets/clients/lekali-ray-films.jpg",
+   "image_style": "photo",
+   "link": "https://www.youtube.com/@lekali105",
+   "link_label": "Visit channel",
+   "made": "Film editing and creative post-production",
    "service": "video"
   },
   {
@@ -51,6 +185,76 @@
    "made": "Student website with login and registration",
    "work": "work.html#sites",
    "service": "web"
+  },
+  {
+   "name": "Lucky Decor Interior",
+   "kind": "business",
+   "kind_label": "Interior design",
+   "made": "Video editing, ad video editing and Meta ads campaigns",
+   "service": "video"
+  },
+  {
+   "name": "Brandhub Private Limited",
+   "kind": "business",
+   "kind_label": "Commercial brand",
+   "made": "Paid advertising and promotional video ads",
+   "service": "business"
+  },
+  {
+   "name": "Ashok Limbu",
+   "kind": "creator",
+   "kind_label": "TikTok content network",
+   "made": "Short-form faceless storytelling and TikTok video production",
+   "service": "creator"
+  },
+  {
+   "name": "Shrees Panday",
+   "kind": "creator",
+   "kind_label": "Short-form entertainment",
+   "made": "Meme and short-form video editing for reels and TikTok",
+   "service": "creator"
+  },
+  {
+   "name": "BP Bhushan",
+   "kind": "person",
+   "kind_label": "Digital marketing",
+   "made": "AI video ads and Meta ads campaigns",
+   "service": "video"
+  },
+  {
+   "name": "Diwash Karki",
+   "kind": "person",
+   "kind_label": "Digital marketing",
+   "made": "AI video ads production",
+   "service": "video"
+  },
+  {
+   "name": "Jiwan Acharya (R&J)",
+   "kind": "creator",
+   "kind_label": "Digital news media",
+   "made": "News video editing and digital media production",
+   "service": "creator"
+  },
+  {
+   "name": "Bimal Koirala",
+   "kind": "person",
+   "kind_label": "Creative collaboration",
+   "made": "Digital video editing and creative production",
+   "service": "video"
+  },
+  {
+   "name": "Krish Gautum",
+   "kind": "person",
+   "kind_label": "Creative collaboration",
+   "made": "Creative and video production",
+   "service": "video"
+  },
+  {
+   "name": "Saksham Neupane",
+   "kind": "person",
+   "kind_label": "Creative collaboration",
+   "made": "Creative video editing and production",
+   "service": "video"
   }
  ]
 }
