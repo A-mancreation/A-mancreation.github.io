@@ -45,6 +45,8 @@ PERSON_SCHEMA = {
         "Digital Marketing",
     ],
     "worksFor": {"@id": f"{SITE}/#organization"},
+    "email": EMAIL,
+    "telephone": "+977-9768907220",
     "sameAs": [
         "https://www.facebook.com/aman.kumar.yadav.113114",
         "https://github.com/A-mancreation",
@@ -61,6 +63,11 @@ ORG_SCHEMA = {
     "founder": {"@id": f"{SITE}/#aman-kumar-yadav"},
     "areaServed": {"@type": "Country", "name": "Nepal"},
     "email": EMAIL,
+    "telephone": "+977-9768907220",
+    "sameAs": [
+        "https://www.facebook.com/aman.kumar.yadav.113114",
+        "https://github.com/A-mancreation",
+    ],
 }
 
 WEBSITE_SCHEMA = {
@@ -350,7 +357,7 @@ WORK = {
     "alkanir": dict(title="Alkanir Water Purifier", type="Product ad", cats="video", kind="video", name="ad-alkanir-purifier"),
     "hitachi": dict(title="Hitachi Dashain Offer", type="Festive offer ad", cats="video", kind="video", name="ad-hitachi-dashain"),
     "fridge": dict(title="Refrigerator", type="Product ad", cats="video", kind="video", name="ad-refrigerator"),
-    "webaman": dict(title="A-man Creation", type="Website · Live", cats="web", kind="web", src="assets/web-aman.jpg", url="https://a-mancreation-official.netlify.app/", w=1440, h=900, alt="A-man Creation website homepage"),
+    "webaman": dict(title="A-man Creation", type="Website · Live", cats="web", kind="web", src="assets/web-aman.jpg", url="https://aman-yadav.com.np/", w=1440, h=900, alt="Aman Kumar Yadav — A-man Creation website homepage"),
     "webankit": dict(title="Ankit Science Classes", type="Education website · Live", cats="web", kind="web", src="assets/web-ankit.jpg", url="https://ankit-scienceclasses.netlify.app/", w=1440, h=900, alt="Ankit Science Classes student login page"),
     "kitchen": dict(title="Cool Breeze Air: Smart Kitchen", type="Social poster · 1:1", cats="design", kind="img", src="assets/poster-coolbreeze-kitchen.jpg", w=1200, h=1200, alt="Cool Breeze Air kitchen appliances poster"),
     "banner": dict(title="Cool Breeze Air: Thank You", type="Brand banner · 16:9", cats="design", kind="img", src="assets/poster-coolbreeze-banner.jpg", w=1200, h=675, alt="Cool Breeze Air thank-you banner"),
@@ -505,8 +512,15 @@ def head(title, desc, path="index.html", boot=False, og_type="website", og_image
     img_url = og_image if og_image.startswith(("http://", "https://")) else f"{SITE}/{og_image.lstrip('/')}"
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large"
     ld = ""
-    if graph:
-        payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    if not noindex:
+        base_graph = [PERSON_SCHEMA, ORG_SCHEMA, WEBSITE_SCHEMA]
+        existing_ids = {item.get("@id") for item in base_graph if "@id" in item}
+        merged = list(base_graph)
+        for item in (graph or []):
+            if item.get("@id") in existing_ids:
+                continue
+            merged.append(item)
+        payload = json.dumps({"@context": "https://schema.org", "@graph": merged}, ensure_ascii=False).replace("</", "<\\/")
         ld = f'\n  <script type="application/ld+json">{payload}</script>'
     extra_meta = ""
     if og_type == "profile":
@@ -596,7 +610,7 @@ FOOTER = f'''
   <footer class="footer">
     <!-- Compact footer: brand + contact buttons on one line, links as short inline rows -->
     <div class="foot-top">
-      <div class="foot-brand"><a href="index.html" class="brand" aria-label="A-man Creation home">{BRAND}</a><p>Big ideas. Made real. <span class="muted">Led by Aman Kumar Yadav.</span></p></div>
+      <div class="foot-brand"><a href="index.html" class="brand" aria-label="A-man Creation home">{BRAND}</a><p>Big ideas. Made real. <span class="muted">Led by Aman Kumar Yadav · Top Youth AI Expert, Nepal.</span></p></div>
       <div class="foot-contact" aria-label="Start a conversation">
         <a class="fbtn wa" href="{WA}" target="_blank" rel="noopener">{icon("chat")}WhatsApp</a>
         <a class="fbtn" href="mailto:{EMAIL}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Email</a>
@@ -604,11 +618,11 @@ FOOTER = f'''
       </div>
     </div>
     <nav class="foot-links" aria-label="Footer">
-      <p><a href="work.html">Work</a><a href="{CL_PAGE}">Collaborators</a><a href="services.html">Services</a><a href="business.html">Business support</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html#before">How enquiries work</a></p>
+      <p><a href="work.html">Work</a><a href="{CL_PAGE}">Collaborators</a><a href="services.html">Services</a><a href="business.html">Business support</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html#before">How enquiries work</a><a href="https://www.facebook.com/aman.kumar.yadav.113114" target="_blank" rel="me noopener">Facebook ↗</a><a href="https://github.com/A-mancreation" target="_blank" rel="me noopener">GitHub ↗</a></p>
       <p class="svc">{"".join(f'<a href="{s["file"]}">{e(s["name"])}</a>' for s in SERVICES)}</p>
     </nav>
     <div class="foot-word rv" aria-hidden="true">A-man Creation</div>
-    <div class="foot-row"><span>© <span id="year">2026</span> A-man Creation</span><a href="#top">Back to top ↑</a></div>
+    <div class="foot-row"><span>© <span id="year">2026</span> Aman Kumar Yadav · A-man Creation · Nepal</span><a href="#top">Back to top ↑</a></div>
   </footer>
 
   <nav class="dock" aria-label="Quick links">
@@ -931,7 +945,7 @@ def services_page():
           <h3>Several things at once?</h3><p>Research, design, websites, apps, content, ads and ongoing management—connected into one clearly scoped plan.</p>
           <span class="svc-go">Explore business support →</span></a>'''
     rows = "".join(f'<a href="{s["file"]}" class="cmp-row rv"><b>{e(s["name"])}</b><span>Choose this for {e(s["choose"])}</span><i>→</i></a>' for s in SERVICES)
-    return head("Creative, AI & Digital Services in Nepal — A-man Creation", "AI creative & agents, product ads, design, websites, and brand support in Nepal by Aman Kumar Yadav — scoped clearly and human-reviewed.", path="services.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Services", "services.html")])]) + header("services") + f'''
+    return head("AI, Video & Web Services in Nepal — Aman Kumar Yadav", "AI creative & agents, product ads, design, websites, and brand support in Nepal by Aman Kumar Yadav — scoped clearly and human-reviewed.", path="services.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Services", "services.html")])]) + header("services") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Services</span></nav>
@@ -989,7 +1003,16 @@ def service_page(s):
     i = SERVICES.index(s)
     prev, nxt = SERVICES[i - 1], SERVICES[(i + 1) % len(SERVICES)]
     svc_graph = [service_schema(s), faq_schema(s["faq"]), breadcrumb_schema([("Home", "index.html"), ("Services", "services.html"), (s["name"], s["file"])])]
-    page_title = s["title"] if "Aman" in s["title"] or "Nepal" in s["title"] else f'{s["title"]} — A-man Creation'
+    page_titles = {
+        "video": "Video Editing & Ad Creative in Nepal — Aman Kumar Yadav",
+        "design": "Graphic Design & Catalogues in Nepal — Aman Kumar Yadav",
+        "web": "Website & App Development in Nepal — Aman Kumar Yadav",
+        "business": "Social Media & Paid Ads in Nepal — Aman Kumar Yadav",
+        "creator": "YouTube & Creator Support in Nepal — Aman Kumar Yadav",
+        "ai": "AI Expert in Nepal — Aman Kumar Yadav | A-man Creation",
+        "audio": "Brand Songs, Jingles & AI Music — Aman Kumar Yadav",
+    }
+    page_title = page_titles.get(s["key"], f'{s["title"]} — Aman Kumar Yadav')
     ai_guides = ""
     if s["key"] == "ai":
         picks = [p for p in POSTS if p["slug"] in ("how-to-choose-ai-expert-nepal", "custom-ai-agents-small-business", "ai-tools-guide-nepal-businesses")]
@@ -1064,7 +1087,7 @@ def business_page():
     ]
     cards = "".join(f'<article class="card rv"><small>{e(a)}</small><h3>{e(b)}</h3><p>{e(c)}</p><div class="stage-links">{"".join(f"<a href={chr(34)}{u}{chr(34)}>{e(t)} →</a>" for t, u in links)}</div></article>' for a, b, c, links in stages)
     msg = "Hi Aman, I'd like to talk about combined support for my business."
-    return head("Online Presence & Brand Building Support — A-man Creation", "Research, design, websites, apps, content, ads and ongoing management in Nepal: choose one task or connect the stages into a single, clearly scoped plan.", path="business.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Services", "services.html"), ("Business support", "business.html")])]) + header("services") + f'''
+    return head("Business & Brand Support in Nepal — Aman Kumar Yadav", "Research, design, websites, apps, content, ads and ongoing management in Nepal: choose one task or connect the stages into a single, clearly scoped plan.", path="business.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Services", "services.html"), ("Business support", "business.html")])]) + header("services") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span aria-current="page">Business support</span></nav>
@@ -1208,7 +1231,7 @@ def contact_page():
                ("web", "Website / app / technical updates"), ("business", "Business support / social media / paid campaigns"),
                ("creator", "Creator content / script-to-upload support"), ("ai", "AI creative / agent workflows"), ("audio", "Brand song / jingle / audio"), ("ongoing", "Ongoing support")]
     opts = "".join(f'<option value="{v}">{e(t)}</option>' for v, t in options)
-    return head("Contact Aman Kumar Yadav — A-man Creation", "A quick question or a bigger brief. Start a conversation with Aman Kumar Yadav (A-man Creation) on WhatsApp or email, or arrange a call.", path="contact.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Contact", "contact.html")])]) + header("contact") + f'''
+    return head("Contact Aman Kumar Yadav — AI Expert in Nepal | A-man", "A quick question or a bigger brief. Start a conversation with Aman Kumar Yadav (A-man Creation) on WhatsApp or email, or arrange a call.", path="contact.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Contact", "contact.html")])]) + header("contact") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Contact</span></nav>
