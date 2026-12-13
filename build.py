@@ -10,6 +10,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://aman-yadav.com.np"
 TODAY = datetime.date.today().isoformat()
+INDEXNOW_KEY = "8f4b2a9d1c6e4f3b9a027e5d4c18b6a3"
 WA = "https://wa.me/9779768907220"
 EMAIL = "a.man.creation.contact@gmail.com"
 
@@ -101,12 +102,21 @@ def service_schema(s):
 
 def post_schema(p):
     img = p.get("image") or "assets/about-photo.jpg"
+    words = sum(
+        len(t.split())
+        for sec in p.get("sections", [])
+        for t in [sec.get("heading", "")] + sec.get("paragraphs", []) + sec.get("bullets", [])
+    )
     return {
         "@type": "BlogPosting",
         "headline": p["title"],
         "description": p["summary"],
         "datePublished": p["date"],
         "dateModified": p.get("updated", p["date"]),
+        "inLanguage": "en",
+        "articleSection": p.get("category", "AI"),
+        "keywords": p.get("keywords", []),
+        "wordCount": words,
         "image": f"{SITE}/{img}",
         "author": {"@id": f"{SITE}/#aman-kumar-yadav"},
         "publisher": {"@id": f"{SITE}/#organization"},
@@ -194,7 +204,7 @@ SERVICES = [
          hook="People look for my business online and find very little.",
          pitch_h=("A home for your brand,", "built around your customers."),
          pitch="When someone hears your name, they look you up. A clear website tells them who you are, what you offer and how to reach you.",
-         lead="Plan, design and build a website or application around what your users actually need to do. AI-assisted development supports the work; review and testing remain part of the process.",
+         lead="Plan, design, and build fast websites or apps in Nepal—combining AI-assisted development with manual testing and review before launch.",
          short="Design, development and ongoing support.",
          blurb="Websites, applications, deployment, updates and ongoing support.",
          choose="a website, application or technical updates.",
@@ -273,11 +283,11 @@ SERVICES = [
                ("ai", "Explore AI visuals and shots for your stories.")],
          keys="youtube channel creator influencer script scripting research topic thumbnail title description upload publish schedule edit content tiktok reels"),
     dict(key="ai", num="06", file="services-ai-creative-agents.html", name="AI creative & agents",
-         title="AI Expert in Nepal — AI Images, Video & Agent Workflows", h1=("AI creative assets.", "Connected workflows."),
+         title="AI Expert in Nepal — AI Agents & Creative", h1=("AI Expert in Nepal.", "Creative & custom agents."),
          hook="I want AI to help my business, but where do I start?",
          pitch_h=("AI that does real work,", "with a human checking it."),
          pitch="AI images, video, music and custom agents, scoped around a real job, then reviewed by a person before it reaches you.",
-         lead="Explore what AI can contribute to your creative idea or day-to-day work across Nepal and beyond, with human review and clear expectations about the tools involved.",
+         lead="Work with Aman Kumar Yadav, Top Youth AI Expert in Nepal, for custom AI agents, AI video ads, and human-reviewed automation workflows.",
          short="AI images, video, music and custom agent workflows.",
          blurb="AI images, video, music and custom agent workflows.",
          choose="an AI-specific creative brief or agent workflow. You can also choose by output.",
@@ -293,7 +303,8 @@ SERVICES = [
          deliver=["The agreed creative assets or agent configuration", "Clear scope for review, testing and revisions", "Handover guidance or ongoing management when included"],
          note="Agent training may mean configuration or knowledge setup; custom model training needs separate assessment. Tool subscriptions, usage rights, privacy and approval safeguards are reviewed before work.",
          faq=[("Can you do any kind of AI work?", "Share the brief and we will assess it. AI tools have practical, rights and privacy limitations, so we confirm suitability before committing."),
-              ("Will an AI agent act without my approval?", "That depends on the agreed design. Permissions and human-approval steps should be explicit, especially where an action could publish, spend money or change important data.")],
+              ("Will an AI agent act without my approval?", "That depends on the agreed design. Permissions and human-approval steps should be explicit, especially where an action could publish, spend money or change important data."),
+              ("How does Aman Kumar Yadav help businesses in Nepal adopt AI?", "By matching practical AI tools—such as custom agent workflows, AI video production, and AI-assisted websites—to real business goals with clear scope and human testing.")],
          work=[],
          pair=[("video", "Turn an AI concept into a finished ad."),
                ("web", "Connect an agent to your website or app."),
@@ -485,7 +496,7 @@ BRAND ='<span class="brand-chip"><span class="brand-icon"><img src="assets/brand
 def mega_items():
     return "".join(f'<a href="{s["file"]}">{icon(s["key"])}<span><b>{e(s["name"])}</b><small>{e(s["short"])}</small></span></a>' for s in SERVICES)
 
-def head(title, desc, path="index.html", boot=False, og_type="website", og_image="assets/brand-logo.png", noindex=False, graph=None):
+def head(title, desc, path="index.html", boot=False, og_type="website", og_image="assets/brand-logo.png", noindex=False, graph=None, preload_img=None, tags=None):
     # Home page only: hide the first screen before it paints so the cursor intro can build it, then the
     # cursor crew builds each piece as the visitor scrolls. Every other page loads plainly (client's choice).
     boot_js = ('try{var d=document.documentElement;if(!d.classList.contains("static")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("crew-on","building");}}catch(e){}'
@@ -506,6 +517,9 @@ def head(title, desc, path="index.html", boot=False, og_type="website", og_image
         )
     elif og_type == "article":
         extra_meta = '\n  <meta property="article:author" content="Aman Kumar Yadav">'
+        if tags:
+            extra_meta += "".join(f'\n  <meta property="article:tag" content="{e(t)}">' for t in tags)
+    preload_lcp = f'\n  <link rel="preload" as="image" href="{e(preload_img)}" fetchpriority="high">' if preload_img else ""
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -522,13 +536,15 @@ def head(title, desc, path="index.html", boot=False, og_type="website", og_image
   <meta property="og:url" content="{e(canon)}">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
-  <meta property="og:image" content="{e(img_url)}">{extra_meta}
+  <meta property="og:image" content="{e(img_url)}">
+  <meta property="og:image:alt" content="{e(title)}">{extra_meta}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(title)}">
   <meta name="twitter:description" content="{e(desc)}">
   <meta name="twitter:image" content="{e(img_url)}">
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="assets/brand-mark.png">
+  <link rel="manifest" href="manifest.webmanifest">{preload_lcp}
   <link rel="preload" href="assets/fonts/Anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">{ld}
@@ -565,7 +581,7 @@ def header(current):
       <a href="about.html"{cur("about")}>About</a>
     </nav>
     <a href="contact.html" class="nav-cta" data-cur><i></i><span>Available<span class="cta-more"> for projects</span></span></a>
-    <button class="menu-toggle" data-cur type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="bars" aria-hidden="true"><i></i><i></i></span><span class="lbl">Menu</span></button>
+    <button class="menu-toggle" data-cur type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span class="bars" aria-hidden="true"><i></i><i></i></span><span class="lbl">Menu</span></button>
   </header>
 
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -689,15 +705,52 @@ def why_block():
     cards = "".join(f'<article class="card rv"><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in WHY)
     return f'''<section id="why" class="section founder">
       <figure class="founder-photo rv">
-        <img src="assets/about-photo.jpg" alt="Aman Kumar Yadav" width="900" height="1205" loading="lazy">
-        <figcaption><b>Aman Kumar Yadav</b><span>Founder · Your point of contact</span></figcaption>
+        <img src="assets/about-photo.jpg" alt="Aman Kumar Yadav (Aman Yadav) — Top Youth AI Expert in Nepal" width="900" height="1205" loading="lazy">
+        <figcaption><b>Aman Kumar Yadav</b><span>Top Youth AI Expert · Founder, A-man Creation</span></figcaption>
       </figure>
       <div class="founder-copy">
-        <span class="kicker rv">Why work with A-man Creation</span>
-        <h2 class="rv">A real person. <span class="grad">A shared ambition.</span></h2>
+        <span class="kicker rv">Why work with Aman Kumar Yadav · Nepal</span>
+        <h2 class="rv">Top Youth AI Expert in Nepal. <span class="grad">A real partner.</span></h2>
         <blockquote class="note rv">“You bring the ambition. We make a start.”</blockquote>
         <div class="why-grid">{cards}</div>
       </div>
+    </section>'''
+
+def load_posts():
+    path = os.path.join(ROOT, "posts.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [p for p in json.load(f).get("posts", []) if p.get("slug") and p.get("title")]
+
+POSTS = load_posts()
+
+def blog_cards_grid(items):
+    cards = ""
+    for p in items:
+        href = f"blog-{p['slug']}.html"
+        img = p.get("image") or "assets/about-photo.jpg"
+        alt = p.get("image_alt") or p["title"]
+        cards += f'''<a href="{e(href)}" class="blog-card rv">
+          <span class="media"><img src="{e(img)}" alt="{e(alt)}" loading="lazy"></span>
+          <div class="blog-body">
+            <div class="blog-meta"><b>{e(p.get("category", "Article"))}</b><span>{e(p.get("date", ""))}</span><span>{e(p.get("read_time", ""))}</span></div>
+            <h2>{e(p["title"])}</h2>
+            <p>{e(p["summary"])}</p>
+            <span class="blog-go">Read article →</span>
+          </div>
+        </a>'''
+    return f'<div class="blog-grid">{cards}</div>'
+
+def insights_teaser():
+    featured = [p for p in POSTS if p["slug"] in ("how-to-choose-ai-expert-nepal", "aman-kumar-yadav-story-ai-nepal", "custom-ai-agents-small-business")]
+    if not featured:
+        featured = POSTS[:3]
+    if not featured:
+        return ""
+    return f'''<section id="insights" class="section">
+      <div class="head split"><div><span class="kicker rv">AI Guides &amp; Insights · Nepal</span><h2 class="rv">Learn how AI works <span class="grad">for your business.</span></h2></div><a href="blog.html" class="btn ghost rv">All {len(POSTS)} AI articles →</a></div>
+      {blog_cards_grid(featured)}
     </section>'''
 
 # ---------------------------------------------------------------- pages
@@ -798,12 +851,14 @@ def home():
         <div class="ch-proof" data-trace>{proof(s)}</div>
       </article>'''
     faq = [("Can I book just one service?", "Yes. You can discuss a single deliverable or combine services around a bigger project. We agree on the scope before starting."),
+           ("Who is behind A-man Creation in Nepal?", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal, leads A-man Creation as your direct point of contact from the first message to final delivery."),
+           ("What AI work can Aman Kumar Yadav help with?", "AI creative production (images, video ads, brand songs), custom AI agent workflows, and AI-assisted websites or applications—always reviewed and tested by a human."),
            ("How much will my project cost?", "Pricing depends on the scope, complexity and timeline. Share what you need for a project-specific discussion. Paid advertising spend and third-party costs should be agreed separately from service fees."),
            ("Do you offer ongoing management?", "Yes. Social media, creator publishing, websites and apps can include ongoing support. Posting frequency, platforms, reporting and any comment or message handling are agreed for your project."),
            ("How is AI used in the work?", "AI can support research, creative production and development. Outputs still need review and testing. Technical requirements, content rights, privacy and tool limitations are considered before committing to a project."),
            ("Will I approve content before it goes live?", "Yes. You approve content before publishing. Access permissions and publishing responsibilities are agreed at the start.")]
     home_graph = [PERSON_SCHEMA, ORG_SCHEMA, WEBSITE_SCHEMA, faq_schema(faq)]
-    return head("Aman Kumar Yadav — Top Youth AI Expert in Nepal | A-man Creation", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — AI creative production, custom AI agents, product ads, websites, and brand support.", path="index.html", boot=True, og_image="assets/about-photo.jpg", graph=home_graph) + header("home") + f'''
+    return head("Aman Kumar Yadav — Top Youth AI Expert in Nepal | A-man", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — AI agents, AI video ads, websites, and brand support.", path="index.html", boot=True, og_image="assets/about-photo.jpg", preload_img="assets/me-cutout.webp", graph=home_graph) + header("home") + f'''
   <main id="main">
     <button type="button" class="boot-skip" hidden>Skip intro →</button>
     <!-- Hero: copied from the earlier version the client chose (layout, copy and animation) -->
@@ -857,6 +912,7 @@ def home():
     {clients_teaser()}
     {why_block()}
     {steps_block()}
+    {insights_teaser()}
     {faq_block(faq, "Before we say hello.", "Common questions")}
     {cta("What would you like to create?")}
   </main>
@@ -875,7 +931,7 @@ def services_page():
           <h3>Several things at once?</h3><p>Research, design, websites, apps, content, ads and ongoing management—connected into one clearly scoped plan.</p>
           <span class="svc-go">Explore business support →</span></a>'''
     rows = "".join(f'<a href="{s["file"]}" class="cmp-row rv"><b>{e(s["name"])}</b><span>Choose this for {e(s["choose"])}</span><i>→</i></a>' for s in SERVICES)
-    return head("Creative, AI & Digital Services in Nepal — A-man Creation", "Choose a focused service or combine several around your goal with Aman Kumar Yadav: AI creative & agents, video and ads, design, websites and apps, business and brand, creator content and brand audio.", path="services.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Services", "services.html")])]) + header("services") + f'''
+    return head("Creative, AI & Digital Services in Nepal — A-man Creation", "AI creative & agents, product ads, design, websites, and brand support in Nepal by Aman Kumar Yadav — scoped clearly and human-reviewed.", path="services.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Services", "services.html")])]) + header("services") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Services</span></nav>
@@ -933,7 +989,16 @@ def service_page(s):
     i = SERVICES.index(s)
     prev, nxt = SERVICES[i - 1], SERVICES[(i + 1) % len(SERVICES)]
     svc_graph = [service_schema(s), faq_schema(s["faq"]), breadcrumb_schema([("Home", "index.html"), ("Services", "services.html"), (s["name"], s["file"])])]
-    return head(f'{s["title"]} — A-man Creation', s["lead"], path=s["file"], graph=svc_graph) + header("services") + f'''
+    page_title = s["title"] if "Aman" in s["title"] or "Nepal" in s["title"] else f'{s["title"]} — A-man Creation'
+    ai_guides = ""
+    if s["key"] == "ai":
+        picks = [p for p in POSTS if p["slug"] in ("how-to-choose-ai-expert-nepal", "custom-ai-agents-small-business", "ai-tools-guide-nepal-businesses")]
+        if picks:
+            ai_guides = f'''<section class="section" id="ai-guides">
+      <div class="head split"><div><span class="kicker rv">AI Guides · Nepal</span><h2 class="rv">Practical AI <span class="grad">reading.</span></h2></div><a href="blog.html" class="btn ghost rv">All articles →</a></div>
+      {blog_cards_grid(picks)}
+    </section>'''
+    return head(page_title, s["lead"], path=s["file"], graph=svc_graph) + header("services") + f'''
   <main id="main">
     <section class="page-hero svc-hero">
       <div>
@@ -959,6 +1024,7 @@ def service_page(s):
     </section>
 
     {work}
+    {ai_guides}
 
     <section class="section scope">
       <div class="head"><span class="kicker rv">Getting started is easy</span><h2 class="rv">Your project, <span class="grad">clearly scoped.</span></h2></div>
@@ -1093,13 +1159,13 @@ def about_page():
         ORG_SCHEMA,
         breadcrumb_schema([("Home", "index.html"), ("About", "about.html")]),
     ]
-    return head("Aman Kumar Yadav (Aman Yadav) — Top Youth AI Expert in Nepal | About", "Meet Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — connecting AI workflows, video ads, design, and web development.", path="about.html", og_type="profile", og_image="assets/about-photo.jpg", graph=about_graph) + header("about") + f'''
+    return head("Aman Kumar Yadav — Top Youth AI Expert in Nepal | About", "Meet Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — AI workflows, product ads, design, and websites.", path="about.html", og_type="profile", og_image="assets/about-photo.jpg", graph=about_graph) + header("about") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">About</span></nav>
       <span class="kicker">About / Aman Kumar Yadav · Nepal</span>
-      <h1>Behind the work. <span class="grad">Beside you.</span></h1>
-      <p class="page-lead">Top Youth AI Expert in Nepal and founder of A-man Creation — creative, digital, and AI-assisted support.</p>
+      <h1>Aman Kumar Yadav. <span class="grad">Top Youth AI Expert in Nepal.</span></h1>
+      <p class="page-lead">Founder of A-man Creation — creative, digital, and AI-assisted support across Nepal and beyond.</p>
     </section>
     <section class="section founder">
       <figure class="founder-photo rv">
@@ -1193,37 +1259,14 @@ def contact_page():
   </main>
 ''' + FOOTER
 
-def load_posts():
-    path = os.path.join(ROOT, "posts.json")
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding="utf-8") as f:
-        return [p for p in json.load(f).get("posts", []) if p.get("slug") and p.get("title")]
-
-POSTS = load_posts()
-
 def blog_index_page():
-    cards = ""
-    for p in POSTS:
-        href = f"blog-{p['slug']}.html"
-        img = p.get("image") or "assets/about-photo.jpg"
-        alt = p.get("image_alt") or p["title"]
-        cards += f'''<a href="{e(href)}" class="blog-card rv">
-          <span class="media"><img src="{e(img)}" alt="{e(alt)}" loading="lazy"></span>
-          <div class="blog-body">
-            <div class="blog-meta"><b>{e(p.get("category", "Article"))}</b><span>{e(p.get("date", ""))}</span><span>{e(p.get("read_time", ""))}</span></div>
-            <h2>{e(p["title"])}</h2>
-            <p>{e(p["summary"])}</p>
-            <span class="blog-go">Read article →</span>
-          </div>
-        </a>'''
-    grid = f'<div class="blog-grid">{cards}</div>' if cards else '<div class="no-samples"><p>Articles coming soon.</p></div>'
+    grid = blog_cards_grid(POSTS) if POSTS else '<div class="no-samples"><p>Articles coming soon.</p></div>'
     blog_graph = [
         {"@type": "CollectionPage", "name": "Blog & AI Insights — Aman Kumar Yadav", "url": page_url("blog.html"), "author": {"@id": f"{SITE}/#aman-kumar-yadav"}},
         PERSON_SCHEMA,
         breadcrumb_schema([("Home", "index.html"), ("Blog", "blog.html")]),
     ]
-    return head("Blog & AI Insights — Aman Kumar Yadav | A-man Creation", "Articles and practical notes on AI creative workflows, custom AI agents, product ads, and digital brand building in Nepal by Aman Kumar Yadav.", path="blog.html", og_image="assets/about-photo.jpg", graph=blog_graph) + header("blog") + f'''
+    return head("AI Blog & Guides in Nepal — Aman Kumar Yadav | A-man", "Practical articles on AI creative workflows, custom AI agents, product ads, and websites in Nepal by Aman Kumar Yadav.", path="blog.html", og_image="assets/about-photo.jpg", graph=blog_graph) + header("blog") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Blog</span></nav>
@@ -1249,7 +1292,8 @@ def blog_post_page(p):
         ul = f'<ul class="ticks">{bs}</ul>' if bs else ""
         secs += f'<div class="article-sec rv"><h2>{e(sec["heading"])}</h2>{ps}{ul}</div>'
     graph = [post_schema(p), PERSON_SCHEMA, breadcrumb_schema([("Home", "index.html"), ("Blog", "blog.html"), (p["title"], href)])]
-    return head(f'{p["title"]} — Aman Kumar Yadav', p["summary"], path=href, og_type="article", og_image=img, graph=graph) + header("blog") + f'''
+    meta_t = p.get("meta_title") or p["title"]
+    return head(meta_t, p["summary"], path=href, og_type="article", og_image=img, graph=graph, tags=p.get("keywords")) + header("blog") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="blog.html">Blog</a><span>/</span><span aria-current="page">{e(p.get("category", "Article"))}</span></nav>
@@ -1271,7 +1315,7 @@ def blog_post_page(p):
           <small>Written by · Top Youth AI Expert in Nepal</small>
           <b>Aman Kumar Yadav</b>
           <p>Founder of A-man Creation. Helping businesses and creators in Nepal build AI workflows, product ads, design, and websites.</p>
-          <div class="author-links"><a href="about.html">About Aman →</a><a href="blog.html">All articles →</a><a href="contact.html">Discuss a project →</a></div>
+          <div class="author-links"><a href="about.html">About Aman →</a><a href="services-ai-creative-agents.html">AI Creative &amp; Agents →</a><a href="blog.html">All articles →</a><a href="contact.html">Discuss a project →</a></div>
         </div>
       </aside>
     </article>
@@ -1300,9 +1344,59 @@ for name, html_out in PAGES.items():
     with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(html_out)
 
-# Robots & XML sitemap (excluding 404.html)
+# Robots, IndexNow key, Web Manifest, llms.txt & XML sitemap
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+with open(os.path.join(ROOT, f"{INDEXNOW_KEY}.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(f"{INDEXNOW_KEY}\n")
+
+manifest = {
+    "name": "Aman Kumar Yadav — A-man Creation",
+    "short_name": "A-man Creation",
+    "description": "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#05060a",
+    "theme_color": "#05060a",
+    "icons": [{"src": "assets/brand-mark.png", "sizes": "320x320", "type": "image/png"}],
+}
+with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8", newline="\n") as f:
+    json.dump(manifest, f, indent=2)
+
+llms_lines = [
+    "# Aman Kumar Yadav — A-man Creation",
+    "",
+    "> Aman Kumar Yadav (also known as Aman Yadav) is a Top Youth AI Expert in Nepal and founder of A-man Creation, helping businesses and creators in Nepal build AI creative production, custom AI agent workflows, product video ads, websites, and digital brand systems.",
+    "",
+    f"- Website: {SITE}/",
+    f"- About & Official Photos: {SITE}/about.html",
+    f"- AI Creative & Agents Service: {SITE}/services-ai-creative-agents.html",
+    f"- Selected Work (43 projects): {SITE}/work.html",
+    f"- Collaborators ({len(CLIENTS)} clients & creators): {SITE}/{CL_PAGE}",
+    f"- Blog & AI Guides: {SITE}/blog.html",
+    f"- Contact: {SITE}/contact.html",
+    "- Facebook: https://www.facebook.com/aman.kumar.yadav.113114",
+    "- GitHub: https://github.com/A-mancreation",
+    "",
+    "## Services",
+    *[f"- [{s['name']}]({page_url(s['file'])}): {s['lead']}" for s in SERVICES],
+    "",
+    "## AI Guides & Articles",
+    *[f"- [{p['title']}]({page_url('blog-' + p['slug'] + '.html')}): {p['summary']}" for p in POSTS],
+]
+with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write("\n".join(llms_lines) + "\n")
+
+full_lines = list(llms_lines) + ["", "## Full Article Summaries & FAQs"]
+for p in POSTS:
+    full_lines.append(f"\n### {p['title']} ({page_url('blog-' + p['slug'] + '.html')})")
+    for sec in p.get("sections", []):
+        full_lines.append(f"#### {sec['heading']}")
+        full_lines.extend(sec.get("paragraphs", []))
+        full_lines.extend(f"- {b}" for b in sec.get("bullets", []))
+with open(os.path.join(ROOT, "llms-full.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write("\n".join(full_lines) + "\n")
 
 PORTRAIT_IMAGES = {
     "index.html": [
@@ -1334,7 +1428,11 @@ def sync_deploy():
     """Incrementally sync generated pages, static assets, and SEO files into deploy/."""
     deploy = os.path.join(ROOT, "deploy")
     os.makedirs(deploy, exist_ok=True)
-    root_files = set(PAGES) | {"style.css", "script.js", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml"}
+    root_files = set(PAGES) | {
+        "style.css", "script.js", "CNAME", ".nojekyll",
+        "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
+        "manifest.webmanifest", f"{INDEXNOW_KEY}.txt",
+    }
     copied = 0
     for fn in sorted(os.listdir(deploy)):
         dp_path = os.path.join(deploy, fn)

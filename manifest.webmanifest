@@ -1,0 +1,16 @@
+{
+  "name": "Aman Kumar Yadav \u2014 A-man Creation",
+  "short_name": "A-man Creation",
+  "description": "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05060a",
+  "theme_color": "#05060a",
+  "icons": [
+    {
+      "src": "assets/brand-mark.png",
+      "sizes": "320x320",
+      "type": "image/png"
+    }
+  ]
+}

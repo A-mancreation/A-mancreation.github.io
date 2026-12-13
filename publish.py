@@ -4,13 +4,18 @@ Usage:
   python publish.py "Short description of what changed"
 """
 import datetime
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import urllib.request
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE_HOST = "aman-yadav.com.np"
+INDEXNOW_KEY = "8f4b2a9d1c6e4f3b9a027e5d4c18b6a3"
 
 
 def find_git():
@@ -68,8 +73,40 @@ def verify_links_and_sizes(git):
         raise SystemExit(f"ERROR: Files >= 100 MB exceed GitHub's single-file limit: {oversize}")
 
 
+def notify_indexnow():
+    sm = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.exists(sm):
+        return
+    tree = ET.parse(sm)
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    urls = [el.text for el in tree.findall("s:url/s:loc", ns) if el.text]
+    if not urls:
+        return
+    payload = json.dumps({
+        "host": SITE_HOST,
+        "key": INDEXNOW_KEY,
+        "keyLocation": f"https://{SITE_HOST}/{INDEXNOW_KEY}.txt",
+        "urlList": urls,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.indexnow.org/indexnow",
+        data=payload,
+        headers={"Content-Type": "application/json; charset=utf-8"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            print(f"IndexNow pinged ({resp.status}) for {len(urls)} URLs.")
+    except Exception as ex:
+        print(f"IndexNow ping skipped/deferred ({ex}).")
+
+
 def main():
     os.chdir(ROOT)
+    if sys.argv[1:] == ["--indexnow"]:
+        notify_indexnow()
+        return
+
     print("1/4 Rebuilding site pages, sitemap.xml, robots.txt, and deploy/...")
     run([sys.executable, "build.py"])
 
@@ -91,6 +128,7 @@ def main():
     run([git, "commit", "-m", msg])
     print("4/4 Publishing to GitHub Pages (origin main)...")
     run([git, "push", "origin", "main"])
+    notify_indexnow()
     print("\nPublished! Your update will go live in ~30-60 seconds at: https://aman-yadav.com.np/")
 
 
