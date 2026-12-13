@@ -24,7 +24,14 @@ PERSON_SCHEMA = {
     "jobTitle": "Founder & Top Youth AI Expert",
     "description": "Aman Kumar Yadav (Aman Yadav) is a Top Youth AI Expert in Nepal and founder of A-man Creation, building AI creative production, custom AI agent workflows, product ads, and websites.",
     "url": f"{SITE}/",
-    "image": [f"{SITE}/assets/about-photo.jpg", f"{SITE}/assets/me-cutout.webp"],
+    "mainEntityOfPage": f"{SITE}/about.html",
+    "image": [
+        f"{SITE}/assets/about-photo.jpg",
+        f"{SITE}/assets/me-cutout.webp",
+        f"{SITE}/assets/aman-kumar-yadav-profile.jpg",
+        f"{SITE}/assets/aman-kumar-yadav-outdoor.jpg",
+        f"{SITE}/assets/aman-yadav-sunset.jpg",
+    ],
     "nationality": {"@type": "Country", "name": "Nepal"},
     "homeLocation": {"@type": "Country", "name": "Nepal"},
     "knowsAbout": [
@@ -37,7 +44,10 @@ PERSON_SCHEMA = {
         "Digital Marketing",
     ],
     "worksFor": {"@id": f"{SITE}/#organization"},
-    "sameAs": ["https://github.com/A-mancreation"],
+    "sameAs": [
+        "https://www.facebook.com/aman.kumar.yadav.113114",
+        "https://github.com/A-mancreation",
+    ],
 }
 
 ORG_SCHEMA = {
@@ -487,6 +497,15 @@ def head(title, desc, path="index.html", boot=False, og_type="website", og_image
     if graph:
         payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
         ld = f'\n  <script type="application/ld+json">{payload}</script>'
+    extra_meta = ""
+    if og_type == "profile":
+        extra_meta = (
+            '\n  <meta property="profile:first_name" content="Aman Kumar">'
+            '\n  <meta property="profile:last_name" content="Yadav">'
+            '\n  <meta property="profile:username" content="aman.kumar.yadav.113114">'
+        )
+    elif og_type == "article":
+        extra_meta = '\n  <meta property="article:author" content="Aman Kumar Yadav">'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -494,14 +513,16 @@ def head(title, desc, path="index.html", boot=False, og_type="website", og_image
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">
+  <meta name="author" content="Aman Kumar Yadav">
   <meta name="robots" content="{robots}">
   <link rel="canonical" href="{e(canon)}">
   <meta property="og:site_name" content="A-man Creation · Aman Kumar Yadav">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="{e(og_type)}">
   <meta property="og:url" content="{e(canon)}">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
-  <meta property="og:image" content="{e(img_url)}">
+  <meta property="og:image" content="{e(img_url)}">{extra_meta}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(title)}">
   <meta name="twitter:description" content="{e(desc)}">
@@ -1051,8 +1072,28 @@ def about_page():
              ("Create and review.", "Progress at agreed checkpoints, with your feedback and approval."),
              ("Deliver or go live.", "Handover, publishing and ongoing support according to your scope.")]
     steps = "".join(f'<article class="rv"><b>0{i + 1}</b><h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, (t, d) in enumerate(clear))
-    about_graph = [PERSON_SCHEMA, ORG_SCHEMA, breadcrumb_schema([("Home", "index.html"), ("About", "about.html")])]
-    return head("Aman Kumar Yadav (Aman Yadav) — Top Youth AI Expert in Nepal | About", "Meet Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — connecting AI workflows, video ads, design, and web development.", path="about.html", og_image="assets/about-photo.jpg", graph=about_graph) + header("about") + f'''
+    photos = [
+        ("assets/about-photo.jpg", 900, 1205, "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal — Studio portrait", "Studio portrait · Founder, A-man Creation"),
+        ("assets/aman-kumar-yadav-profile.jpg", 627, 634, "Aman Kumar Yadav — Official profile portrait", "Profile portrait · Digital creator"),
+        ("assets/aman-kumar-yadav-outdoor.jpg", 675, 1200, "Aman Kumar Yadav — Outdoor portrait in Nepal", "Outdoor portrait · Nepal"),
+        ("assets/aman-yadav-sunset.jpg", 896, 900, "Aman Yadav — Sunset portrait", "Candid portrait · Aman Yadav"),
+    ]
+    photo_cards = "".join(
+        f'<figure class="photo-card rv"><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"><figcaption>{e(cap)}</figcaption></figure>'
+        for src, w, h, alt, cap in photos
+    )
+    about_graph = [
+        {
+            "@type": "ProfilePage",
+            "dateCreated": "2026-12-06",
+            "dateModified": TODAY,
+            "mainEntity": {"@id": f"{SITE}/#aman-kumar-yadav"},
+        },
+        PERSON_SCHEMA,
+        ORG_SCHEMA,
+        breadcrumb_schema([("Home", "index.html"), ("About", "about.html")]),
+    ]
+    return head("Aman Kumar Yadav (Aman Yadav) — Top Youth AI Expert in Nepal | About", "Meet Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — connecting AI workflows, video ads, design, and web development.", path="about.html", og_type="profile", og_image="assets/about-photo.jpg", graph=about_graph) + header("about") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">About</span></nav>
@@ -1072,7 +1113,15 @@ def about_page():
         <p class="lead dim rv">AI helps with production; human review keeps it grounded. We agree on what's achievable before work begins.</p>
         <blockquote class="note rv">“You bring the ambition. We make a start.”<cite>A note from the founder. Clear scope. Open conversations. Your approval.</cite></blockquote>
         <div class="logo-card rv"><img src="assets/brand-logo.png" alt="A-man Creation logo" width="800" height="800" loading="lazy"></div>
+        <div class="profile-links rv" aria-label="Official profiles">
+          <a href="https://www.facebook.com/aman.kumar.yadav.113114" target="_blank" rel="me noopener">Facebook · Aman Kumar Yadav ↗</a>
+          <a href="https://github.com/A-mancreation" target="_blank" rel="me noopener">GitHub · A-mancreation ↗</a>
+        </div>
       </div>
+    </section>
+    <section class="section" id="photos">
+      <div class="head"><span class="kicker rv">Official photos</span><h2 class="rv">Aman Kumar <span class="grad">Yadav.</span></h2><p class="head-note rv">Verified portraits across studio and Nepal outdoor appearances.</p></div>
+      <div class="photo-grid">{photo_cards}</div>
     </section>
     <section class="section">
       <div class="head"><span class="kicker rv">The way we approach the work</span><h2 class="rv">What you can <span class="grad">expect.</span></h2></div>
@@ -1261,7 +1310,10 @@ PORTRAIT_IMAGES = {
         ("assets/about-photo.jpg", "Aman Kumar Yadav, founder of A-man Creation"),
     ],
     "about.html": [
-        ("assets/about-photo.jpg", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal"),
+        ("assets/about-photo.jpg", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal — Studio portrait"),
+        ("assets/aman-kumar-yadav-profile.jpg", "Aman Kumar Yadav — Official profile portrait"),
+        ("assets/aman-kumar-yadav-outdoor.jpg", "Aman Kumar Yadav — Outdoor portrait in Nepal"),
+        ("assets/aman-yadav-sunset.jpg", "Aman Yadav — Sunset portrait"),
     ],
 }
 sitemap_entries = []

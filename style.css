@@ -769,6 +769,14 @@ a.cl-src:hover { color: var(--cyan); }
 .author-info b { display: block; font-size: 19px; font-weight: 600; }
 .author-info p { font-size: 14px; color: var(--muted); margin-top: 4px; }
 .author-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--blue-2); }
+.profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.profile-links a { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .05); transition: border-color .2s, background .2s; }
+.profile-links a:hover { border-color: rgba(0, 162, 253, .6); background: rgba(0, 122, 253, .14); }
+.photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.photo-card { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.photo-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; }
+.photo-card figcaption { padding: 10px 12px; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 900px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .viewer-open { overflow: hidden; }
 
