@@ -3,13 +3,105 @@ Edit the content below, re-run, and upload the deploy folder.
 
 Copy rule: persuade with clarity, real work and real policies only. No invented numbers,
 testimonials, locations, deadlines or guaranteed results (see the old site's PORTFOLIO-GUIDE.md)."""
-import json, os, re, shutil
+import datetime, json, os, re, shutil
 from html import escape as e
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE = "https://aman-yadav.com.np"
+TODAY = datetime.date.today().isoformat()
 WA = "https://wa.me/9779768907220"
 EMAIL = "a.man.creation.contact@gmail.com"
+
+def page_url(path):
+    return f"{SITE}/" if path in ("", "index.html") else f"{SITE}/{path}"
+
+PERSON_SCHEMA = {
+    "@type": "Person",
+    "@id": f"{SITE}/#aman-kumar-yadav",
+    "name": "Aman Kumar Yadav",
+    "alternateName": ["Aman Yadav", "A-man"],
+    "jobTitle": "Founder & Top Youth AI Expert",
+    "description": "Aman Kumar Yadav (Aman Yadav) is a Top Youth AI Expert in Nepal and founder of A-man Creation, building AI creative production, custom AI agent workflows, product ads, and websites.",
+    "url": f"{SITE}/",
+    "image": [f"{SITE}/assets/about-photo.jpg", f"{SITE}/assets/me-cutout.webp"],
+    "nationality": {"@type": "Country", "name": "Nepal"},
+    "homeLocation": {"@type": "Country", "name": "Nepal"},
+    "knowsAbout": [
+        "Artificial Intelligence",
+        "AI Creative Production",
+        "AI Agents & Workflow Automation",
+        "AI Video & Filmmaking",
+        "Product Advertising",
+        "Web & App Development",
+        "Digital Marketing",
+    ],
+    "worksFor": {"@id": f"{SITE}/#organization"},
+    "sameAs": ["https://github.com/A-mancreation"],
+}
+
+ORG_SCHEMA = {
+    "@type": "ProfessionalService",
+    "@id": f"{SITE}/#organization",
+    "name": "A-man Creation",
+    "url": f"{SITE}/",
+    "logo": f"{SITE}/assets/brand-logo.png",
+    "image": f"{SITE}/assets/brand-logo.png",
+    "founder": {"@id": f"{SITE}/#aman-kumar-yadav"},
+    "areaServed": {"@type": "Country", "name": "Nepal"},
+    "email": EMAIL,
+}
+
+WEBSITE_SCHEMA = {
+    "@type": "WebSite",
+    "@id": f"{SITE}/#website",
+    "name": "Aman Kumar Yadav — A-man Creation",
+    "url": f"{SITE}/",
+    "publisher": {"@id": f"{SITE}/#organization"},
+}
+
+def breadcrumb_schema(items):
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": page_url(href)}
+            for i, (name, href) in enumerate(items)
+        ],
+    }
+
+def faq_schema(items):
+    return {
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in items
+        ],
+    }
+
+def service_schema(s):
+    return {
+        "@type": "Service",
+        "name": s["title"],
+        "serviceType": s["name"],
+        "description": s["lead"],
+        "url": page_url(s["file"]),
+        "provider": {"@id": f"{SITE}/#organization"},
+        "areaServed": {"@type": "Country", "name": "Nepal"},
+    }
+
+def post_schema(p):
+    img = p.get("image") or "assets/about-photo.jpg"
+    return {
+        "@type": "BlogPosting",
+        "headline": p["title"],
+        "description": p["summary"],
+        "datePublished": p["date"],
+        "dateModified": p.get("updated", p["date"]),
+        "image": f"{SITE}/{img}",
+        "author": {"@id": f"{SITE}/#aman-kumar-yadav"},
+        "publisher": {"@id": f"{SITE}/#organization"},
+        "mainEntityOfPage": {"@type": "WebPage", "@id": page_url(f"blog-{p['slug']}.html")},
+    }
 
 def wa(msg):
     return f"{WA}?text={quote(msg)}"
@@ -171,11 +263,11 @@ SERVICES = [
                ("ai", "Explore AI visuals and shots for your stories.")],
          keys="youtube channel creator influencer script scripting research topic thumbnail title description upload publish schedule edit content tiktok reels"),
     dict(key="ai", num="06", file="services-ai-creative-agents.html", name="AI creative & agents",
-         title="AI Images, Video & Agent Workflows", h1=("AI creative assets.", "Connected workflows."),
+         title="AI Expert in Nepal — AI Images, Video & Agent Workflows", h1=("AI creative assets.", "Connected workflows."),
          hook="I want AI to help my business, but where do I start?",
          pitch_h=("AI that does real work,", "with a human checking it."),
          pitch="AI images, video, music and custom agents, scoped around a real job, then reviewed by a person before it reaches you.",
-         lead="Explore what AI can contribute to your creative idea or day-to-day work, with human review and clear expectations about the tools involved.",
+         lead="Explore what AI can contribute to your creative idea or day-to-day work across Nepal and beyond, with human review and clear expectations about the tools involved.",
          short="AI images, video, music and custom agent workflows.",
          blurb="AI images, video, music and custom agent workflows.",
          choose="an AI-specific creative brief or agent workflow. You can also choose by output.",
@@ -383,11 +475,18 @@ BRAND ='<span class="brand-chip"><span class="brand-icon"><img src="assets/brand
 def mega_items():
     return "".join(f'<a href="{s["file"]}">{icon(s["key"])}<span><b>{e(s["name"])}</b><small>{e(s["short"])}</small></span></a>' for s in SERVICES)
 
-def head(title, desc, boot=False):
+def head(title, desc, path="index.html", boot=False, og_type="website", og_image="assets/brand-logo.png", noindex=False, graph=None):
     # Home page only: hide the first screen before it paints so the cursor intro can build it, then the
     # cursor crew builds each piece as the visitor scrolls. Every other page loads plainly (client's choice).
     boot_js = ('try{var d=document.documentElement;if(!d.classList.contains("static")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("crew-on","building");}}catch(e){}'
                if boot else '')
+    canon = page_url(path)
+    img_url = og_image if og_image.startswith(("http://", "https://")) else f"{SITE}/{og_image.lstrip('/')}"
+    robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large"
+    ld = ""
+    if graph:
+        payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+        ld = f'\n  <script type="application/ld+json">{payload}</script>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -395,14 +494,23 @@ def head(title, desc, boot=False):
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">
+  <meta name="robots" content="{robots}">
+  <link rel="canonical" href="{e(canon)}">
+  <meta property="og:site_name" content="A-man Creation · Aman Kumar Yadav">
+  <meta property="og:type" content="{e(og_type)}">
+  <meta property="og:url" content="{e(canon)}">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
-  <meta property="og:image" content="assets/brand-logo.png">
+  <meta property="og:image" content="{e(img_url)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{e(title)}">
+  <meta name="twitter:description" content="{e(desc)}">
+  <meta name="twitter:image" content="{e(img_url)}">
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="assets/brand-mark.png">
   <link rel="preload" href="assets/fonts/Anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">{ld}
   <script>document.documentElement.classList.add("js");if(new URLSearchParams(location.search).has("static"))document.documentElement.classList.add("static");{boot_js}</script>
 </head>'''
 
@@ -432,6 +540,7 @@ def header(current):
           <div class="mega-foot"><a href="services.html">Browse all services →</a><a href="business.html">Several things for my business →</a><a href="contact.html">Not sure? Let's talk →</a></div>
         </div>
       </div>
+      <a href="blog.html"{cur("blog")}>Blog</a>
       <a href="about.html"{cur("about")}>About</a>
     </nav>
     <a href="contact.html" class="nav-cta" data-cur><i></i><span>Available<span class="cta-more"> for projects</span></span></a>
@@ -439,7 +548,7 @@ def header(current):
   </header>
 
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <nav class="mm-links" aria-label="Pages"><a href="work.html">Work</a><a href="{CL_PAGE}">Collaborators</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <nav class="mm-links" aria-label="Pages"><a href="work.html">Work</a><a href="{CL_PAGE}">Collaborators</a><a href="blog.html">Blog</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
     <p class="mm-head">Services</p>
     <div class="mm-grid">{"".join(f'<a href="{s["file"]}">{icon(s["key"])}<span>{e(s["name"])}</span></a>' for s in SERVICES)}<a href="services.html">{icon("stack")}<span>All services</span></a></div>
     <a class="btn mm-cta" href="{wa("Hi Aman, I saw your website and I'd like to talk about a project.")}" target="_blank" rel="noopener">{icon("chat")}WhatsApp Aman</a>
@@ -458,7 +567,7 @@ FOOTER = f'''
       </div>
     </div>
     <nav class="foot-links" aria-label="Footer">
-      <p><a href="work.html">Work</a><a href="{CL_PAGE}">Collaborators</a><a href="services.html">Services</a><a href="business.html">Business support</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html#before">How enquiries work</a></p>
+      <p><a href="work.html">Work</a><a href="{CL_PAGE}">Collaborators</a><a href="services.html">Services</a><a href="business.html">Business support</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html#before">How enquiries work</a></p>
       <p class="svc">{"".join(f'<a href="{s["file"]}">{e(s["name"])}</a>' for s in SERVICES)}</p>
     </nav>
     <div class="foot-word rv" aria-hidden="true">A-man Creation</div>
@@ -633,7 +742,7 @@ def clients_page():
     </section>'''
     else:
         body = '''<section class="section cl-sec"><div class="no-samples"><span class="kicker">Coming soon</span><p>The people and brands we've worked with will appear here.</p></div></section>'''
-    return head("Collaborators — A-man Creation", "The brands, creators and teams A-man Creation has made work with.") + header("collaborators") + f'''
+    return head("Collaborators — Aman Kumar Yadav | A-man Creation", "The brands, creators and teams Aman Kumar Yadav (A-man Creation) has made work with across Nepal and beyond.", path=CL_PAGE, graph=[breadcrumb_schema([("Home", "index.html"), ("Collaborators", CL_PAGE)])]) + header("collaborators") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Collaborators</span></nav>
@@ -672,7 +781,8 @@ def home():
            ("Do you offer ongoing management?", "Yes. Social media, creator publishing, websites and apps can include ongoing support. Posting frequency, platforms, reporting and any comment or message handling are agreed for your project."),
            ("How is AI used in the work?", "AI can support research, creative production and development. Outputs still need review and testing. Technical requirements, content rights, privacy and tool limitations are considered before committing to a project."),
            ("Will I approve content before it goes live?", "Yes. You approve content before publishing. Access permissions and publishing responsibilities are agreed at the start.")]
-    return head("Websites, Product Ads, Design & Social Media — A-man Creation", "Websites, product ads, design, social media, creator support, AI creative and brand audio for businesses and creators. One point of contact, and nothing goes live until you approve it.", boot=True) + header("home") + f'''
+    home_graph = [PERSON_SCHEMA, ORG_SCHEMA, WEBSITE_SCHEMA, faq_schema(faq)]
+    return head("Aman Kumar Yadav — Top Youth AI Expert in Nepal | A-man Creation", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — AI creative production, custom AI agents, product ads, websites, and brand support.", path="index.html", boot=True, og_image="assets/about-photo.jpg", graph=home_graph) + header("home") + f'''
   <main id="main">
     <button type="button" class="boot-skip" hidden>Skip intro →</button>
     <!-- Hero: copied from the earlier version the client chose (layout, copy and animation) -->
@@ -683,15 +793,15 @@ def home():
       <div class="hero-word" data-cur data-depth="-12" aria-hidden="true">PORTFOLIO</div>
 
       <div class="hero-photo" data-cur data-cur-last data-depth="14">
-        <img src="assets/me-cutout.webp" alt="Aman Kumar Yadav" width="1070" height="1400" fetchpriority="high">
+        <img src="assets/me-cutout.webp" alt="Aman Kumar Yadav — Top Youth AI Expert in Nepal and founder of A-man Creation" width="1070" height="1400" fetchpriority="high">
         <i class="scanline" aria-hidden="true"></i>
       </div>
 
       <div class="hero-copy">
         <p class="hello" data-cur>Hello, I'm</p>
         <h1 class="hero-name" data-cur>AMAN<span>.</span></h1>
-        <p class="tag" data-cur>Creative · Digital · AI-assisted</p>
-        <p class="hero-desc" data-cur><b>Big ideas. Made real.</b> I make product ads, websites and content for businesses and creators — and keep them moving after launch.</p>
+        <p class="tag" data-cur>Top Youth AI Expert · Nepal</p>
+        <p class="hero-desc" data-cur><b>Aman Kumar Yadav — Big ideas. Made real.</b> Founder of A-man Creation. I build AI creative, custom AI agents, product ads, and websites for businesses and creators across Nepal and beyond.</p>
         <div class="hero-actions" data-cur>
           <a href="#ch-video" class="btn magnetic">See the work <span>↓</span></a>
           <a href="{WA}" target="_blank" rel="noopener" class="btn ghost magnetic">WhatsApp me</a>
@@ -744,7 +854,7 @@ def services_page():
           <h3>Several things at once?</h3><p>Research, design, websites, apps, content, ads and ongoing management—connected into one clearly scoped plan.</p>
           <span class="svc-go">Explore business support →</span></a>'''
     rows = "".join(f'<a href="{s["file"]}" class="cmp-row rv"><b>{e(s["name"])}</b><span>Choose this for {e(s["choose"])}</span><i>→</i></a>' for s in SERVICES)
-    return head("Creative & Digital Services — A-man Creation", "Choose a focused service or combine several around your goal: video and ads, design, websites and apps, business and brand, creator content, AI creative and brand audio.") + header("services") + f'''
+    return head("Creative, AI & Digital Services in Nepal — A-man Creation", "Choose a focused service or combine several around your goal with Aman Kumar Yadav: AI creative & agents, video and ads, design, websites and apps, business and brand, creator content and brand audio.", path="services.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Services", "services.html")])]) + header("services") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Services</span></nav>
@@ -801,7 +911,8 @@ def service_page(s):
         work = f'''<section class="section" id="examples"><div class="no-samples rv"><span class="kicker">Examples</span><p>{e(msg_empty)}</p><a href="work.html" class="btn ghost">Browse all work →</a></div></section>'''
     i = SERVICES.index(s)
     prev, nxt = SERVICES[i - 1], SERVICES[(i + 1) % len(SERVICES)]
-    return head(f'{s["title"]} — A-man Creation', s["lead"]) + header("services") + f'''
+    svc_graph = [service_schema(s), faq_schema(s["faq"]), breadcrumb_schema([("Home", "index.html"), ("Services", "services.html"), (s["name"], s["file"])])]
+    return head(f'{s["title"]} — A-man Creation', s["lead"], path=s["file"], graph=svc_graph) + header("services") + f'''
   <main id="main">
     <section class="page-hero svc-hero">
       <div>
@@ -866,7 +977,7 @@ def business_page():
     ]
     cards = "".join(f'<article class="card rv"><small>{e(a)}</small><h3>{e(b)}</h3><p>{e(c)}</p><div class="stage-links">{"".join(f"<a href={chr(34)}{u}{chr(34)}>{e(t)} →</a>" for t, u in links)}</div></article>' for a, b, c, links in stages)
     msg = "Hi Aman, I'd like to talk about combined support for my business."
-    return head("Online Presence & Brand Building Support — A-man Creation", "Research, design, websites, apps, content, ads and ongoing management: choose one task or connect the stages into a single, clearly scoped plan.") + header("services") + f'''
+    return head("Online Presence & Brand Building Support — A-man Creation", "Research, design, websites, apps, content, ads and ongoing management in Nepal: choose one task or connect the stages into a single, clearly scoped plan.", path="business.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Services", "services.html"), ("Business support", "business.html")])]) + header("services") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span aria-current="page">Business support</span></nav>
@@ -912,7 +1023,7 @@ def work_page():
     def btn(cat, label):
         return f'<button type="button" data-filter="{cat}"{" class=on" if cat == "all" else ""}>{e(label)}</button>'
     filters = btn("all", "All work") + btn("video", "Video & ads") + btn("talking", "Talking head") + btn("doc", "Documentary") + btn("editing", "Video editing") + btn("vlog", "Vlogs") + btn("web", "Websites") + btn("design", "Design") + btn("creator", "For creators") + btn("audio", "Brand audio") + btn("ai", "AI & agents") + btn("business", "Research & management")
-    return head("Selected Work — A-man Creation", "Browse websites, product ads, video editing and design from A-man Creation by the kind of support you need.") + header("work") + f'''
+    return head("Selected Work — Aman Kumar Yadav | A-man Creation", "Browse websites, product ads, AI video editing and design from Aman Kumar Yadav (A-man Creation) by the kind of support you need.", path="work.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Our work", "work.html")])]) + header("work") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Our work</span></nav>
@@ -940,18 +1051,19 @@ def about_page():
              ("Create and review.", "Progress at agreed checkpoints, with your feedback and approval."),
              ("Deliver or go live.", "Handover, publishing and ongoing support according to your scope.")]
     steps = "".join(f'<article class="rv"><b>0{i + 1}</b><h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, (t, d) in enumerate(clear))
-    return head("About — A-man Creation", "Creative, digital and AI-assisted support, led by Aman Kumar Yadav, founder of A-man Creation.") + header("about") + f'''
+    about_graph = [PERSON_SCHEMA, ORG_SCHEMA, breadcrumb_schema([("Home", "index.html"), ("About", "about.html")])]
+    return head("Aman Kumar Yadav (Aman Yadav) — Top Youth AI Expert in Nepal | About", "Meet Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — connecting AI workflows, video ads, design, and web development.", path="about.html", og_image="assets/about-photo.jpg", graph=about_graph) + header("about") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">About</span></nav>
-      <span class="kicker">About / A-man Creation</span>
+      <span class="kicker">About / Aman Kumar Yadav · Nepal</span>
       <h1>Behind the work. <span class="grad">Beside you.</span></h1>
-      <p class="page-lead">Creative, digital and AI-assisted support. Led by Aman Kumar Yadav.</p>
+      <p class="page-lead">Top Youth AI Expert in Nepal and founder of A-man Creation — creative, digital, and AI-assisted support.</p>
     </section>
     <section class="section founder">
       <figure class="founder-photo rv">
-        <img src="assets/about-photo.jpg" alt="Aman Kumar Yadav" width="900" height="1205" loading="lazy">
-        <figcaption><b>Aman Kumar Yadav</b><span>Founder · Your point of contact</span></figcaption>
+        <img src="assets/about-photo.jpg" alt="Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal" width="900" height="1205" loading="lazy">
+        <figcaption><b>Aman Kumar Yadav</b><span>Top Youth AI Expert · Founder, A-man Creation</span></figcaption>
       </figure>
       <div class="founder-copy">
         <span class="kicker rv">How we work</span>
@@ -970,6 +1082,7 @@ def about_page():
       <div class="head"><span class="kicker rv">A clear way to work together</span><h2 class="rv">Good work starts with a <span class="grad">shared understanding.</span></h2><p class="head-note rv">Scope first. Clear checkpoints. Your approval before publishing.</p></div>
       <div class="offers">{steps}</div>
     </section>
+    <section class="section"><div class="head split"><div><span class="kicker rv">Insights &amp; articles</span><h2 class="rv">Read notes on <span class="grad">AI &amp; creative work.</span></h2></div><a href="blog.html" class="btn ghost rv">Read the blog →</a></div></section>
     <section class="section"><div class="head split"><div><span class="kicker rv">What we do</span><h2 class="rv">See every <span class="grad">service.</span></h2></div><a href="services.html" class="btn ghost rv">Browse all services →</a></div></section>
     {cta()}
   </main>
@@ -980,7 +1093,7 @@ def contact_page():
                ("web", "Website / app / technical updates"), ("business", "Business support / social media / paid campaigns"),
                ("creator", "Creator content / script-to-upload support"), ("ai", "AI creative / agent workflows"), ("audio", "Brand song / jingle / audio"), ("ongoing", "Ongoing support")]
     opts = "".join(f'<option value="{v}">{e(t)}</option>' for v, t in options)
-    return head("Contact A-man Creation", "A quick question or a bigger brief. Start a conversation with A-man Creation on WhatsApp or email, or arrange a call.") + header("contact") + f'''
+    return head("Contact Aman Kumar Yadav — A-man Creation", "A quick question or a bigger brief. Start a conversation with Aman Kumar Yadav (A-man Creation) on WhatsApp or email, or arrange a call.", path="contact.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Contact", "contact.html")])]) + header("contact") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Contact</span></nav>
@@ -1031,8 +1144,94 @@ def contact_page():
   </main>
 ''' + FOOTER
 
+def load_posts():
+    path = os.path.join(ROOT, "posts.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [p for p in json.load(f).get("posts", []) if p.get("slug") and p.get("title")]
+
+POSTS = load_posts()
+
+def blog_index_page():
+    cards = ""
+    for p in POSTS:
+        href = f"blog-{p['slug']}.html"
+        img = p.get("image") or "assets/about-photo.jpg"
+        alt = p.get("image_alt") or p["title"]
+        cards += f'''<a href="{e(href)}" class="blog-card rv">
+          <span class="media"><img src="{e(img)}" alt="{e(alt)}" loading="lazy"></span>
+          <div class="blog-body">
+            <div class="blog-meta"><b>{e(p.get("category", "Article"))}</b><span>{e(p.get("date", ""))}</span><span>{e(p.get("read_time", ""))}</span></div>
+            <h2>{e(p["title"])}</h2>
+            <p>{e(p["summary"])}</p>
+            <span class="blog-go">Read article →</span>
+          </div>
+        </a>'''
+    grid = f'<div class="blog-grid">{cards}</div>' if cards else '<div class="no-samples"><p>Articles coming soon.</p></div>'
+    blog_graph = [
+        {"@type": "CollectionPage", "name": "Blog & AI Insights — Aman Kumar Yadav", "url": page_url("blog.html"), "author": {"@id": f"{SITE}/#aman-kumar-yadav"}},
+        PERSON_SCHEMA,
+        breadcrumb_schema([("Home", "index.html"), ("Blog", "blog.html")]),
+    ]
+    return head("Blog & AI Insights — Aman Kumar Yadav | A-man Creation", "Articles and practical notes on AI creative workflows, custom AI agents, product ads, and digital brand building in Nepal by Aman Kumar Yadav.", path="blog.html", og_image="assets/about-photo.jpg", graph=blog_graph) + header("blog") + f'''
+  <main id="main">
+    <section class="page-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Blog</span></nav>
+      <span class="kicker">Blog · Aman Kumar Yadav</span>
+      <h1>Notes on AI, ads &amp; <span class="grad">building online.</span></h1>
+      <p class="page-lead">Practical articles on AI creative workflows, custom agents, and digital branding in Nepal by Aman Kumar Yadav.</p>
+    </section>
+    <section class="section">
+      {grid}
+    </section>
+    {cta("Have a question or project in mind?", "contact.html#brief", "Start a conversation")}
+  </main>
+''' + FOOTER
+
+def blog_post_page(p):
+    href = f"blog-{p['slug']}.html"
+    img = p.get("image") or "assets/about-photo.jpg"
+    alt = p.get("image_alt") or p["title"]
+    secs = ""
+    for sec in p.get("sections", []):
+        ps = "".join(f"<p>{e(t)}</p>" for t in sec.get("paragraphs", []))
+        bs = "".join(f"<li>{e(b)}</li>" for b in sec.get("bullets", []))
+        ul = f'<ul class="ticks">{bs}</ul>' if bs else ""
+        secs += f'<div class="article-sec rv"><h2>{e(sec["heading"])}</h2>{ps}{ul}</div>'
+    graph = [post_schema(p), PERSON_SCHEMA, breadcrumb_schema([("Home", "index.html"), ("Blog", "blog.html"), (p["title"], href)])]
+    return head(f'{p["title"]} — Aman Kumar Yadav', p["summary"], path=href, og_type="article", og_image=img, graph=graph) + header("blog") + f'''
+  <main id="main">
+    <section class="page-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="blog.html">Blog</a><span>/</span><span aria-current="page">{e(p.get("category", "Article"))}</span></nav>
+      <span class="kicker">{e(p.get("category", "Article"))} · {e(p.get("date", ""))} · {e(p.get("read_time", ""))}</span>
+      <h1>{e(p["title"])}</h1>
+      <p class="page-lead">{e(p["summary"])}</p>
+    </section>
+    <article class="section article-wrap">
+      <figure class="article-cover rv">
+        <img src="{e(img)}" alt="{e(alt)}" loading="lazy">
+        <figcaption>{e(alt)}</figcaption>
+      </figure>
+      <div class="article-body">
+        {secs}
+      </div>
+      <aside class="author-box rv">
+        <img src="assets/about-photo.jpg" alt="Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal" width="900" height="1205" loading="lazy">
+        <div class="author-info">
+          <small>Written by · Top Youth AI Expert in Nepal</small>
+          <b>Aman Kumar Yadav</b>
+          <p>Founder of A-man Creation. Helping businesses and creators in Nepal build AI workflows, product ads, design, and websites.</p>
+          <div class="author-links"><a href="about.html">About Aman →</a><a href="blog.html">All articles →</a><a href="contact.html">Discuss a project →</a></div>
+        </div>
+      </aside>
+    </article>
+    {cta("Want help putting this into practice?", "contact.html#brief", "Discuss your project")}
+  </main>
+''' + FOOTER
+
 def not_found():
-    return head("Page not found — A-man Creation", "This page could not be found.") + header("404") + f'''
+    return head("Page not found — A-man Creation", "This page could not be found.", path="404.html", noindex=True) + header("404") + f'''
   <main id="main">
     <section class="page-hero center-hero">
       <span class="kicker">404</span>
@@ -1044,20 +1243,84 @@ def not_found():
 ''' + FOOTER
 
 PAGES = {"index.html": home(), "services.html": services_page(), "business.html": business_page(), "work.html": work_page(),
-         "about.html": about_page(), "contact.html": contact_page(), CL_PAGE: clients_page(), "404.html": not_found()}
+         "about.html": about_page(), "contact.html": contact_page(), CL_PAGE: clients_page(), "blog.html": blog_index_page(), "404.html": not_found()}
 PAGES.update({s["file"]: service_page(s) for s in SERVICES})
+PAGES.update({f"blog-{p['slug']}.html": blog_post_page(p) for p in POSTS})
 
 for name, html_out in PAGES.items():
     with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(html_out)
 
-# Clean upload folder: pages, stylesheet, script and assets only
-deploy = os.path.join(ROOT, "deploy")
-shutil.rmtree(deploy, ignore_errors=True)
-os.makedirs(deploy)
-for name in list(PAGES) + ["style.css", "script.js", "CNAME", ".nojekyll"]:
-    if os.path.exists(os.path.join(ROOT, name)):
-        shutil.copy(os.path.join(ROOT, name), deploy)
-if os.path.isdir(os.path.join(ROOT, "assets")):
-    shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(deploy, "assets"))
-print(f"Built {len(PAGES)} pages")
+# Robots & XML sitemap (excluding 404.html)
+with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+PORTRAIT_IMAGES = {
+    "index.html": [
+        ("assets/me-cutout.webp", "Aman Kumar Yadav — Top Youth AI Expert in Nepal and founder of A-man Creation"),
+        ("assets/about-photo.jpg", "Aman Kumar Yadav, founder of A-man Creation"),
+    ],
+    "about.html": [
+        ("assets/about-photo.jpg", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal"),
+    ],
+}
+sitemap_entries = []
+for name in PAGES:
+    if name == "404.html":
+        continue
+    prio = "1.0" if name == "index.html" else ("0.9" if name in ("about.html", "services-ai-creative-agents.html", "services.html", "work.html", "blog.html") else "0.8")
+    imgs = "".join(
+        f"\n    <image:image><image:loc>{SITE}/{img_p}</image:loc><image:title>{e(img_t)}</image:title></image:image>"
+        for img_p, img_t in PORTRAIT_IMAGES.get(name, [])
+    )
+    sitemap_entries.append(f"  <url>\n    <loc>{e(page_url(name))}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>{prio}</priority>{imgs}\n  </url>")
+
+with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(sitemap_entries) + "\n</urlset>\n")
+
+def sync_deploy():
+    """Incrementally sync generated pages, static assets, and SEO files into deploy/."""
+    deploy = os.path.join(ROOT, "deploy")
+    os.makedirs(deploy, exist_ok=True)
+    root_files = set(PAGES) | {"style.css", "script.js", "CNAME", ".nojekyll", "robots.txt", "sitemap.xml"}
+    copied = 0
+    for fn in sorted(os.listdir(deploy)):
+        dp_path = os.path.join(deploy, fn)
+        if fn != "assets" and fn not in root_files:
+            if os.path.isdir(dp_path):
+                shutil.rmtree(dp_path)
+            else:
+                os.remove(dp_path)
+    for name in sorted(root_files):
+        src = os.path.join(ROOT, name)
+        dst = os.path.join(deploy, name)
+        if os.path.exists(src):
+            shutil.copy2(src, dst)
+            copied += 1
+    src_assets = os.path.join(ROOT, "assets")
+    dst_assets = os.path.join(deploy, "assets")
+    if os.path.isdir(src_assets):
+        expected = set()
+        for dp, _, fs in os.walk(src_assets):
+            rel_dir = os.path.relpath(dp, src_assets)
+            target_dir = dst_assets if rel_dir == "." else os.path.join(dst_assets, rel_dir)
+            os.makedirs(target_dir, exist_ok=True)
+            for fn in fs:
+                s_file = os.path.join(dp, fn)
+                d_file = os.path.join(target_dir, fn)
+                rel_file = fn if rel_dir == "." else os.path.join(rel_dir, fn)
+                expected.add(rel_file)
+                st = os.stat(s_file)
+                if not os.path.exists(d_file) or os.path.getsize(d_file) != st.st_size or int(os.path.getmtime(d_file)) < int(st.st_mtime):
+                    shutil.copy2(s_file, d_file)
+                    copied += 1
+        for dp, _, fs in os.walk(dst_assets, topdown=False):
+            rel_dir = os.path.relpath(dp, dst_assets)
+            for fn in fs:
+                rel_file = fn if rel_dir == "." else os.path.join(rel_dir, fn)
+                if rel_file not in expected:
+                    os.remove(os.path.join(dp, fn))
+    return copied
+
+synced = sync_deploy()
+print(f"Built {len(PAGES)} pages (synced {synced} files to deploy/)")

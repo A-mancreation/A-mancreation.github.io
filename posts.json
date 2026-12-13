@@ -1,0 +1,133 @@
+{
+ "_how_to": [
+  "Add one entry per article, then run python build.py (or double-click publish.bat).",
+  "Put optional cover photos in assets/ and link them in 'image'."
+ ],
+ "posts": [
+  {
+   "slug": "aman-kumar-yadav-story-ai-nepal",
+   "title": "Building A-man Creation: My Approach as a Youth AI Specialist in Nepal",
+   "date": "2026-12-13",
+   "category": "Founder story",
+   "summary": "How Aman Kumar Yadav combines AI creative production, custom agent workflows, video ads, and web development for businesses and creators across Nepal.",
+   "read_time": "4 min read",
+   "image": "assets/about-photo.jpg",
+   "image_alt": "Aman Kumar Yadav — Top Youth AI Expert in Nepal and founder of A-man Creation",
+   "sections": [
+    {
+     "heading": "Starting from one clear goal in Nepal",
+     "paragraphs": [
+      "I started A-man Creation in Nepal with a practical goal: help businesses and creators turn rough ideas into finished digital work without juggling five separate agencies or confusing technical jargon.",
+      "As a founder and youth AI specialist working directly with brands, educators, startups, and YouTube creators, I see the same bottleneck everywhere: strong products and strong ideas often stall because the video, branding, website, or workflow behind them takes too long to ship."
+     ]
+    },
+    {
+     "heading": "Why AI-assisted still means human-reviewed",
+     "paragraphs": [
+      "AI tools move quickly, but tools alone never make a reliable business partner. Every project at A-man Creation pairs AI-assisted production with direct human planning, creative direction, testing, and review before anything reaches your customers."
+     ],
+     "bullets": [
+      "Product ads and brand films are paced for mobile attention and real audience clarity.",
+      "Websites and custom applications are checked for responsiveness, usability, and real hosting fit.",
+      "Nothing goes live on your channels without your explicit review and approval."
+     ]
+    },
+    {
+     "heading": "Seven connected services under one roof",
+     "paragraphs": [
+      "Instead of forcing every client into a rigid package, A-man Creation connects seven focused services—video & ads, design & documents, websites & apps, business & brand support, creator content, AI creative & agents, and brand songs & audio.",
+      "Across our collaborators—from retail and e-commerce businesses to YouTube documentary channels and education platforms—each engagement starts with a single task or a scoped plan that matches what the team actually needs."
+     ]
+    },
+    {
+     "heading": "Making the first step easy",
+     "paragraphs": [
+      "You do not need a finished strategy deck before reaching out. Share what you are trying to build, and we agree on deliverables, timeline, review rounds, and costs upfront before work begins."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ai-creative-workflows-nepal",
+   "title": "How Businesses in Nepal Can Use AI for Video Ads, Design, and Content Without Losing Authenticity",
+   "date": "2026-12-13",
+   "category": "AI Creative",
+   "summary": "A practical guide from Aman Kumar Yadav on pairing AI video, product mockups, and brand audio with human creative direction for Nepali brands.",
+   "read_time": "5 min read",
+   "image": "assets/creative-world.jpg",
+   "image_alt": "AI creative workflow illustration for video ads, design, and brand content in Nepal",
+   "sections": [
+    {
+     "heading": "Where AI actually helps product advertising",
+     "paragraphs": [
+      "Small and growing businesses in Nepal rarely have the budget for full studio shoots every week. AI-assisted visual concepts, storyboard exploration, sound design, and short-form ad editing help bridge the gap between an everyday product photo and scroll-stopping campaign creative."
+     ]
+    },
+    {
+     "heading": "Keeping genuine endorsements and synthetic creative distinct",
+     "paragraphs": [
+      "Trust matters more than novelty. Audiences notice immediately when AI visuals overpromise what a real product looks like or try to pass off synthetic footage as an authentic customer endorsement."
+     ],
+     "bullets": [
+      "Use real product references and honest feature demonstrations whenever showing physical goods.",
+      "Reserve AI-assisted scenes for concepts, storytelling hooks, atmosphere, and branded brand-world visuals.",
+      "Check licensing, commercial usage rights, and platform guidelines before running paid campaigns."
+     ]
+    },
+    {
+     "heading": "Keeping posts, ads, and catalogues aligned",
+     "paragraphs": [
+      "When a campaign launches across Facebook, Instagram, TikTok, and your website, consistency makes a small business look established. Pairing short vertical product ads with matching social posters, catalogues, and brand jingles gives people one recognizable identity."
+     ]
+    },
+    {
+     "heading": "Start with one campaign brief",
+     "paragraphs": [
+      "Before generating assets, define the audience, the single action you want viewers to take, and where the creative will run. Clear creative direction always beats random prompts."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "custom-ai-agents-small-business",
+   "title": "Where to Start With Custom AI Agents for Your Business in Nepal",
+   "date": "2026-12-13",
+   "category": "AI Agents",
+   "summary": "How teams and creators can scope safe, human-approved AI agent workflows for repetitive operations instead of chasing hype.",
+   "read_time": "4 min read",
+   "image": "assets/creative-process.jpg",
+   "image_alt": "Planning custom AI agent workflows and digital brand systems",
+   "sections": [
+    {
+     "heading": "Start with one repetitive bottleneck",
+     "paragraphs": [
+      "Most businesses do not need an autonomous AI system running unchecked—they need relief on one specific repeatable task such as organizing product data, drafting campaign briefs, summarizing inquiries, or preparing routine content updates."
+     ]
+    },
+    {
+     "heading": "Configuration vs. custom model training",
+     "paragraphs": [
+      "A common misconception is that building a helpful AI agent requires training a custom AI model from scratch. In practice, most business workflows are solved faster and more reliably through structured prompting, clean knowledge documents, and well-scoped tool integrations."
+     ],
+     "bullets": [
+      "Define what data the agent is permitted to read and what formats it should output.",
+      "Keep human-approval checkpoints in place before anything publishes, spends money, or updates live records.",
+      "Test edge cases thoroughly and document simple handover steps for your team."
+     ]
+    },
+    {
+     "heading": "Connecting agents to your website and marketing",
+     "paragraphs": [
+      "AI support delivers the highest practical value when it connects directly with your existing website, content workflow, or product catalogue—helping turn rough notes into structured drafts ready for human sign-off."
+     ]
+    },
+    {
+     "heading": "Scope feasibility before committing",
+     "paragraphs": [
+      "Every automation brief should be assessed honestly for privacy, permissions, third-party tool costs, and real reliability before building. When scoped well, an AI workflow saves hours every week without risking your brand voice."
+     ]
+    }
+   ]
+  }
+ ]
+}
