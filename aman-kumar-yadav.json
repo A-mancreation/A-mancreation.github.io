@@ -1,0 +1,496 @@
+{
+  "updated": "2026-12-13",
+  "person": {
+    "@type": "Person",
+    "@id": "https://aman-yadav.com.np/#aman-kumar-yadav",
+    "name": "Aman Kumar Yadav",
+    "alternateName": [
+      "Aman Yadav",
+      "A-man"
+    ],
+    "jobTitle": "Founder & Top Youth AI Expert",
+    "description": "Aman Kumar Yadav (Aman Yadav) is a Top Youth AI Expert in Nepal and founder of A-man Creation, building AI creative production, custom AI agent workflows, product ads, and websites.",
+    "url": "https://aman-yadav.com.np/",
+    "mainEntityOfPage": "https://aman-yadav.com.np/about.html",
+    "image": [
+      "https://aman-yadav.com.np/assets/about-photo.jpg",
+      "https://aman-yadav.com.np/assets/me-cutout.webp",
+      "https://aman-yadav.com.np/assets/aman-kumar-yadav-profile.jpg",
+      "https://aman-yadav.com.np/assets/aman-kumar-yadav-outdoor.jpg",
+      "https://aman-yadav.com.np/assets/aman-yadav-sunset.jpg"
+    ],
+    "nationality": {
+      "@type": "Country",
+      "name": "Nepal"
+    },
+    "homeLocation": {
+      "@type": "Country",
+      "name": "Nepal"
+    },
+    "knowsAbout": [
+      "Artificial Intelligence",
+      "AI Creative Production",
+      "Custom AI Agents & Workflow Automation",
+      "AI Video Production & Filmmaking",
+      "Product Advertising & Commercial Editing",
+      "YouTube Faceless Documentary Editing",
+      "Web & Application Development",
+      "Brand Songs, Jingles & AI Music",
+      "Graphic Design & Catalogues",
+      "Social Media Management & Digital Marketing"
+    ],
+    "hasOccupation": {
+      "@type": "Occupation",
+      "name": "AI Expert, Creative Producer & Web Developer",
+      "occupationLocation": {
+        "@type": "Country",
+        "name": "Nepal"
+      }
+    },
+    "brand": {
+      "@id": "https://aman-yadav.com.np/#organization"
+    },
+    "worksFor": {
+      "@id": "https://aman-yadav.com.np/#organization"
+    },
+    "email": "a.man.creation.contact@gmail.com",
+    "telephone": "+977-9768907220",
+    "sameAs": [
+      "https://www.facebook.com/aman.kumar.yadav.113114",
+      "https://github.com/A-mancreation"
+    ]
+  },
+  "organization": {
+    "@type": "ProfessionalService",
+    "@id": "https://aman-yadav.com.np/#organization",
+    "name": "A-man Creation",
+    "url": "https://aman-yadav.com.np/",
+    "logo": "https://aman-yadav.com.np/assets/brand-logo.png",
+    "image": "https://aman-yadav.com.np/assets/brand-logo.png",
+    "founder": {
+      "@id": "https://aman-yadav.com.np/#aman-kumar-yadav"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Nepal"
+    },
+    "email": "a.man.creation.contact@gmail.com",
+    "telephone": "+977-9768907220",
+    "sameAs": [
+      "https://www.facebook.com/aman.kumar.yadav.113114",
+      "https://github.com/A-mancreation"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "A-man Creation Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Video & ads",
+            "description": "From a product launch to a long-form YouTube story, we shape footage and ideas into clear, platform-ready video.",
+            "url": "https://aman-yadav.com.np/services-video-ads.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Design & documents",
+            "description": "Thoughtful visual design for the things people see, read, save and share—from a single post to a product catalogue.",
+            "url": "https://aman-yadav.com.np/services-design-documents.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Websites & apps",
+            "description": "Plan, design, and build fast websites or apps in Nepal—combining AI-assisted development with manual testing and review before launch.",
+            "url": "https://aman-yadav.com.np/services-websites-apps.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Business & brand",
+            "description": "Bring research, creative production and day-to-day online management into one connected brief, with a clear scope and approval process.",
+            "url": "https://aman-yadav.com.np/services-business-brand.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Creator content",
+            "description": "Get support for a single video or an ongoing content workflow—from the first research notes through to the next upload.",
+            "url": "https://aman-yadav.com.np/services-creator-content.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "AI creative & agents",
+            "description": "Work with Aman Kumar Yadav, Top Youth AI Expert in Nepal, for custom AI agents, AI video ads, and human-reviewed automation workflows.",
+            "url": "https://aman-yadav.com.np/services-ai-creative-agents.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Brand songs & audio",
+            "description": "Bring a musical identity to your brand, product or content. We develop brand songs, jingles and AI-assisted audio around the message, tone and intended use.",
+            "url": "https://aman-yadav.com.np/services-brand-songs-audio.html"
+          }
+        }
+      ]
+    }
+  },
+  "services": [
+    {
+      "name": "Video & ads",
+      "title": "Video Editing & Ad Creative",
+      "summary": "From a product launch to a long-form YouTube story, we shape footage and ideas into clear, platform-ready video.",
+      "url": "https://aman-yadav.com.np/services-video-ads.html"
+    },
+    {
+      "name": "Design & documents",
+      "title": "Graphic Design, Catalogues & Presentations",
+      "summary": "Thoughtful visual design for the things people see, read, save and share—from a single post to a product catalogue.",
+      "url": "https://aman-yadav.com.np/services-design-documents.html"
+    },
+    {
+      "name": "Websites & apps",
+      "title": "Website & App Design and Development",
+      "summary": "Plan, design, and build fast websites or apps in Nepal—combining AI-assisted development with manual testing and review before launch.",
+      "url": "https://aman-yadav.com.np/services-websites-apps.html"
+    },
+    {
+      "name": "Business & brand",
+      "title": "Social Media Management & Paid Ads",
+      "summary": "Bring research, creative production and day-to-day online management into one connected brief, with a clear scope and approval process.",
+      "url": "https://aman-yadav.com.np/services-business-brand.html"
+    },
+    {
+      "name": "Creator content",
+      "title": "Creator Support: Scripts, Editing & Uploads",
+      "summary": "Get support for a single video or an ongoing content workflow—from the first research notes through to the next upload.",
+      "url": "https://aman-yadav.com.np/services-creator-content.html"
+    },
+    {
+      "name": "AI creative & agents",
+      "title": "AI Expert in Nepal — AI Agents & Creative",
+      "summary": "Work with Aman Kumar Yadav, Top Youth AI Expert in Nepal, for custom AI agents, AI video ads, and human-reviewed automation workflows.",
+      "url": "https://aman-yadav.com.np/services-ai-creative-agents.html"
+    },
+    {
+      "name": "Brand songs & audio",
+      "title": "Brand Songs, Jingles & AI Music",
+      "summary": "Bring a musical identity to your brand, product or content. We develop brand songs, jingles and AI-assisted audio around the message, tone and intended use.",
+      "url": "https://aman-yadav.com.np/services-brand-songs-audio.html"
+    }
+  ],
+  "portfolio": {
+    "total_curated_projects": 43,
+    "featured_items": [
+      {
+        "title": "Running Shoes",
+        "type": "Product ad"
+      },
+      {
+        "title": "Leather Backpack",
+        "type": "Product ad"
+      },
+      {
+        "title": "AlkaAmrit Water Bottle",
+        "type": "Product ad"
+      },
+      {
+        "title": "Alkanir Water Purifier",
+        "type": "Product ad"
+      },
+      {
+        "title": "Hitachi Dashain Offer",
+        "type": "Festive offer ad"
+      },
+      {
+        "title": "Refrigerator",
+        "type": "Product ad"
+      },
+      {
+        "title": "A-man Creation",
+        "type": "Website · Live"
+      },
+      {
+        "title": "Ankit Science Classes",
+        "type": "Education website · Live"
+      },
+      {
+        "title": "Cool Breeze Air: Smart Kitchen",
+        "type": "Social poster · 1:1"
+      },
+      {
+        "title": "Cool Breeze Air: Thank You",
+        "type": "Brand banner · 16:9"
+      },
+      {
+        "title": "Animals Antics",
+        "type": "YouTube · Video editing"
+      },
+      {
+        "title": "Inside a Black Hole",
+        "type": "Thumbnail · 16:9"
+      },
+      {
+        "title": "Is Ambition Enough?",
+        "type": "Thumbnail · 16:9"
+      }
+    ],
+    "video_categories": [
+      "Ads",
+      "Faceless documentary",
+      "Talking head",
+      "Video editing",
+      "Vlogs"
+    ],
+    "url": "https://aman-yadav.com.np/work.html"
+  },
+  "public_collaborators": [
+    {
+      "name": "Cool Breeze Air",
+      "category": "Home appliances",
+      "deliverable": "Product ads, brand film, brand song and social posters"
+    },
+    {
+      "name": "Grace International",
+      "category": "Education & recruitment",
+      "deliverable": "20-year anniversary film, company timeline and investment pitch graphics",
+      "url": "https://graceintlgroup.com"
+    },
+    {
+      "name": "Maxell Computer",
+      "category": "Technology & computer retail",
+      "deliverable": "Promotional video and commercial content",
+      "url": "https://maxell.com.np"
+    },
+    {
+      "name": "Mero Shopping",
+      "category": "E-commerce & online retail",
+      "deliverable": "Marketing AI video production",
+      "url": "https://www.meroshopping.com"
+    },
+    {
+      "name": "Nimbuzz",
+      "category": "Digital messaging platform",
+      "deliverable": "Video editing and promotional content",
+      "url": "https://www.nimbuzz.com"
+    },
+    {
+      "name": "Mantrini Media",
+      "category": "Creative media agency",
+      "deliverable": "Commercial video editing and post-production",
+      "url": "https://www.mantrinimedia.com"
+    },
+    {
+      "name": "Morikoh Co., Ltd.",
+      "category": "HR & staffing services",
+      "deliverable": "Video editing and digital content",
+      "url": "https://morikoh.jp/"
+    },
+    {
+      "name": "Swaadilo Foods",
+      "category": "Artisanal food & spices",
+      "deliverable": "Promotional video editing",
+      "url": "https://swaadilo.com"
+    },
+    {
+      "name": "Dynamic Life Success",
+      "category": "Wellness & lifestyle store",
+      "deliverable": "Promotional video and online store content",
+      "url": "https://dynamiclifesuccess.com/"
+    },
+    {
+      "name": "Gaadi Nepal",
+      "category": "Automotive digital media",
+      "deliverable": "YouTube video editing and digital media content",
+      "url": "https://www.youtube.com/@GaadiNepal"
+    },
+    {
+      "name": "Khoj Era",
+      "category": "Educational YouTube channel",
+      "deliverable": "YouTube video editing and research-based explainers",
+      "url": "https://www.youtube.com/@khojera"
+    },
+    {
+      "name": "Mahesh Bhandari",
+      "category": "Podcast & digital creator",
+      "deliverable": "Podcast reels, YouTube Shorts and TikTok video editing",
+      "url": "https://www.youtube.com/@maheshbhandaripodcast"
+    },
+    {
+      "name": "Deep Wild",
+      "category": "Wildlife documentary channel",
+      "deliverable": "YouTube documentary editing and post-production",
+      "url": "https://www.youtube.com/@DeepWild-l3h"
+    },
+    {
+      "name": "Lekali RaY Films",
+      "category": "Independent film studio",
+      "deliverable": "Film editing and creative post-production",
+      "url": "https://www.youtube.com/@lekali105"
+    },
+    {
+      "name": "Ankit Science Classes",
+      "category": "Education",
+      "deliverable": "Student website with login and registration",
+      "url": "https://ankit-scienceclasses.netlify.app/"
+    },
+    {
+      "name": "Lucky Decor Interior",
+      "category": "Interior design",
+      "deliverable": "Video editing, ad video editing and Meta ads campaigns"
+    },
+    {
+      "name": "Brandhub Private Limited",
+      "category": "Commercial brand",
+      "deliverable": "Paid advertising and promotional video ads"
+    },
+    {
+      "name": "Ashok Limbu",
+      "category": "TikTok content network",
+      "deliverable": "Short-form faceless storytelling and TikTok video production"
+    },
+    {
+      "name": "Shrees Panday",
+      "category": "Short-form entertainment",
+      "deliverable": "Meme and short-form video editing for reels and TikTok"
+    },
+    {
+      "name": "BP Bhushan",
+      "category": "Digital marketing",
+      "deliverable": "AI video ads and Meta ads campaigns"
+    },
+    {
+      "name": "Diwash Karki",
+      "category": "Digital marketing",
+      "deliverable": "AI video ads production"
+    },
+    {
+      "name": "Jiwan Acharya (R&J)",
+      "category": "Digital news media",
+      "deliverable": "News video editing and digital media production"
+    },
+    {
+      "name": "Bimal Koirala",
+      "category": "Creative collaboration",
+      "deliverable": "Digital video editing and creative production"
+    },
+    {
+      "name": "Krish Gautum",
+      "category": "Creative collaboration",
+      "deliverable": "Creative and video production"
+    },
+    {
+      "name": "Saksham Neupane",
+      "category": "Creative collaboration",
+      "deliverable": "Creative video editing and production"
+    }
+  ],
+  "articles": [
+    {
+      "title": "Aman Kumar Yadav: Youth AI Specialist in Nepal",
+      "category": "Founder story",
+      "date": "2026-12-13",
+      "summary": "How Aman Kumar Yadav builds AI creative production, custom AI agents, video ads, and websites for businesses and creators across Nepal.",
+      "url": "https://aman-yadav.com.np/blog-aman-kumar-yadav-story-ai-nepal.html"
+    },
+    {
+      "title": "AI Video Ads, Design & Content Workflows in Nepal",
+      "category": "AI Creative",
+      "date": "2026-12-13",
+      "summary": "A practical guide from Aman Kumar Yadav on pairing AI video, product mockups, and brand audio with human creative direction for Nepali brands.",
+      "url": "https://aman-yadav.com.np/blog-ai-creative-workflows-nepal.html"
+    },
+    {
+      "title": "Custom AI Agents for Small Businesses in Nepal",
+      "category": "AI Agents",
+      "date": "2026-12-13",
+      "summary": "How Nepali teams and creators can scope safe, human-approved AI agent workflows for repetitive operations instead of chasing hype.",
+      "url": "https://aman-yadav.com.np/blog-custom-ai-agents-small-business.html"
+    },
+    {
+      "title": "Practical AI Tools Guide for Nepal Businesses (2026)",
+      "category": "AI Strategy",
+      "date": "2026-12-13",
+      "summary": "A clear breakdown by Aman Kumar Yadav of practical AI tools for research, design, video ads, audio, and websites in Nepal.",
+      "url": "https://aman-yadav.com.np/blog-ai-tools-guide-nepal-businesses.html"
+    },
+    {
+      "title": "How to Choose an AI Expert in Nepal for Your Project",
+      "category": "AI Advisory",
+      "date": "2026-12-13",
+      "summary": "Understand the different types of AI specialists in Nepal—from research and enterprise ML to creative AI production and custom workflows.",
+      "url": "https://aman-yadav.com.np/blog-how-to-choose-ai-expert-nepal.html"
+    },
+    {
+      "title": "AI-Assisted Website & App Development in Nepal",
+      "category": "Web & AI",
+      "date": "2026-12-13",
+      "summary": "How Aman Kumar Yadav builds fast, SEO-ready websites and web applications in Nepal using AI-assisted workflows paired with real testing.",
+      "url": "https://aman-yadav.com.np/blog-ai-website-app-development-nepal.html"
+    },
+    {
+      "title": "Product Ads & Commercial Video Production in Nepal",
+      "category": "Case Study",
+      "date": "2026-12-13",
+      "summary": "How Aman Kumar Yadav shapes product ads, festive offers, and commercial films for appliance, retail, food, and lifestyle brands in Nepal.",
+      "url": "https://aman-yadav.com.np/blog-product-video-ads-case-study-nepal.html"
+    },
+    {
+      "title": "Faceless AI Documentaries & YouTube Editing Systems",
+      "category": "Creator Systems",
+      "date": "2026-12-13",
+      "summary": "Inside the research, AI visual storytelling, motion graphics, and packaging workflows Aman Kumar Yadav builds for YouTube creators and documentary channels.",
+      "url": "https://aman-yadav.com.np/blog-faceless-documentary-youtube-editing-nepal.html"
+    },
+    {
+      "title": "Brand Songs, Jingles & Audio Identity for Businesses",
+      "category": "Brand Audio",
+      "date": "2026-12-13",
+      "summary": "How original brand songs, ad jingles, and AI-assisted audio production help businesses stand out across campaigns in Nepal.",
+      "url": "https://aman-yadav.com.np/blog-brand-songs-jingles-ai-audio-nepal.html"
+    },
+    {
+      "title": "Inside 25+ Brand & Creator Collaborations at A-man Creation",
+      "category": "Portfolio",
+      "date": "2026-12-13",
+      "summary": "An overview of the industries, websites, films, ads, and digital channels built across 25+ collaborations led by Aman Kumar Yadav in Nepal.",
+      "url": "https://aman-yadav.com.np/blog-working-with-25-brands-creators-nepal.html"
+    },
+    {
+      "title": "AI Marketing & Social Media Workflows for Nepal Brands",
+      "category": "AI Marketing",
+      "date": "2026-12-13",
+      "summary": "How Nepali businesses pair AI content workflows, vertical Meta and TikTok video ads, and human-approved publishing calendars to stay consistent.",
+      "url": "https://aman-yadav.com.np/blog-ai-marketing-automation-nepal.html"
+    },
+    {
+      "title": "How Youth & Creators in Nepal Can Use AI Practically",
+      "category": "Youth & AI",
+      "date": "2026-12-13",
+      "summary": "Practical advice from Top Youth AI Expert Aman Kumar Yadav on turning AI skills into real creative work, websites, and reliable client workflows in Nepal.",
+      "url": "https://aman-yadav.com.np/blog-ai-for-students-creators-nepal.html"
+    }
+  ],
+  "machine_feeds": {
+    "sitemap": "https://aman-yadav.com.np/sitemap.xml",
+    "rss_feed": "https://aman-yadav.com.np/feed.xml",
+    "llms_txt": "https://aman-yadav.com.np/llms.txt",
+    "llms_full_txt": "https://aman-yadav.com.np/llms-full.txt",
+    "robots_txt": "https://aman-yadav.com.np/robots.txt"
+  }
+}

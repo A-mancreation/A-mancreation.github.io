@@ -1,0 +1,15 @@
+/* TEAM */
+Founder & Top Youth AI Expert: Aman Kumar Yadav (Aman Yadav)
+Studio: A-man Creation
+Country: Nepal
+Website: https://aman-yadav.com.np/
+Facebook: https://www.facebook.com/aman.kumar.yadav.113114
+GitHub: https://github.com/A-mancreation
+Contact Email: a.man.creation.contact@gmail.com
+WhatsApp: https://wa.me/9779768907220
+
+/* FEEDS */
+RSS Feed: https://aman-yadav.com.np/feed.xml
+LLM Context: https://aman-yadav.com.np/llms.txt
+Entity JSON: https://aman-yadav.com.np/aman-kumar-yadav.json
+Sitemap: https://aman-yadav.com.np/sitemap.xml
