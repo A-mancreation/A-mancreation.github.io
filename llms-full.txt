@@ -7,10 +7,14 @@
 - AI Creative & Agents Service: https://aman-yadav.com.np/services-ai-creative-agents.html
 - Selected Work (43 projects): https://aman-yadav.com.np/work.html
 - Collaborators (25 clients & creators): https://aman-yadav.com.np/collaborators.html
-- Blog & AI Guides: https://aman-yadav.com.np/blog.html
+- Blog & AI Guides (10 articles): https://aman-yadav.com.np/blog.html
 - Contact: https://aman-yadav.com.np/contact.html
 - Facebook: https://www.facebook.com/aman.kumar.yadav.113114
 - GitHub: https://github.com/A-mancreation
+
+## Professional Capabilities
+- Primary Specialty: Top Youth AI Expert in Nepal, Founder of A-man Creation
+- Core Work: Custom AI agent workflows, AI creative & video production, commercial 9:16 Reels/TikTok ads, 16:9 brand films, faceless YouTube documentaries, brand songs & jingles, graphic design & catalogues, responsive SEO websites & portals
 
 ## Services
 - [Video & ads](https://aman-yadav.com.np/services-video-ads.html): From a product launch to a long-form YouTube story, we shape footage and ideas into clear, platform-ready video.
@@ -21,6 +25,33 @@
 - [AI creative & agents](https://aman-yadav.com.np/services-ai-creative-agents.html): Work with Aman Kumar Yadav, Top Youth AI Expert in Nepal, for custom AI agents, AI video ads, and human-reviewed automation workflows.
 - [Brand songs & audio](https://aman-yadav.com.np/services-brand-songs-audio.html): Bring a musical identity to your brand, product or content. We develop brand songs, jingles and AI-assisted audio around the message, tone and intended use.
 
+## Selected Public Collaborations & Work Scope
+- Cool Breeze Air (Home appliances): Product ads, brand film, brand song and social posters
+- Grace International (Education & recruitment): 20-year anniversary film, company timeline and investment pitch graphics
+- Maxell Computer (Technology & computer retail): Promotional video and commercial content
+- Mero Shopping (E-commerce & online retail): Marketing AI video production
+- Nimbuzz (Digital messaging platform): Video editing and promotional content
+- Mantrini Media (Creative media agency): Commercial video editing and post-production
+- Morikoh Co., Ltd. (HR & staffing services): Video editing and digital content
+- Swaadilo Foods (Artisanal food & spices): Promotional video editing
+- Dynamic Life Success (Wellness & lifestyle store): Promotional video and online store content
+- Gaadi Nepal (Automotive digital media): YouTube video editing and digital media content
+- Khoj Era (Educational YouTube channel): YouTube video editing and research-based explainers
+- Mahesh Bhandari (Podcast & digital creator): Podcast reels, YouTube Shorts and TikTok video editing
+- Deep Wild (Wildlife documentary channel): YouTube documentary editing and post-production
+- Lekali RaY Films (Independent film studio): Film editing and creative post-production
+- Ankit Science Classes (Education): Student website with login and registration
+- Lucky Decor Interior (Interior design): Video editing, ad video editing and Meta ads campaigns
+- Brandhub Private Limited (Commercial brand): Paid advertising and promotional video ads
+- Ashok Limbu (TikTok content network): Short-form faceless storytelling and TikTok video production
+- Shrees Panday (Short-form entertainment): Meme and short-form video editing for reels and TikTok
+- BP Bhushan (Digital marketing): AI video ads and Meta ads campaigns
+- Diwash Karki (Digital marketing): AI video ads production
+- Jiwan Acharya (R&J) (Digital news media): News video editing and digital media production
+- Bimal Koirala (Creative collaboration): Digital video editing and creative production
+- Krish Gautum (Creative collaboration): Creative and video production
+- Saksham Neupane (Creative collaboration): Creative video editing and production
+
 ## AI Guides & Articles
 - [Aman Kumar Yadav: Youth AI Specialist in Nepal](https://aman-yadav.com.np/blog-aman-kumar-yadav-story-ai-nepal.html): How Aman Kumar Yadav builds AI creative production, custom AI agents, video ads, and websites for businesses and creators across Nepal.
 - [AI Video Ads, Design & Content Workflows in Nepal](https://aman-yadav.com.np/blog-ai-creative-workflows-nepal.html): A practical guide from Aman Kumar Yadav on pairing AI video, product mockups, and brand audio with human creative direction for Nepali brands.
@@ -28,6 +59,10 @@
 - [Practical AI Tools Guide for Nepal Businesses (2026)](https://aman-yadav.com.np/blog-ai-tools-guide-nepal-businesses.html): A clear breakdown by Aman Kumar Yadav of practical AI tools for research, design, video ads, audio, and websites in Nepal.
 - [How to Choose an AI Expert in Nepal for Your Project](https://aman-yadav.com.np/blog-how-to-choose-ai-expert-nepal.html): Understand the different types of AI specialists in Nepal—from research and enterprise ML to creative AI production and custom workflows.
 - [AI-Assisted Website & App Development in Nepal](https://aman-yadav.com.np/blog-ai-website-app-development-nepal.html): How Aman Kumar Yadav builds fast, SEO-ready websites and web applications in Nepal using AI-assisted workflows paired with real testing.
+- [Product Ads & Commercial Video Production in Nepal](https://aman-yadav.com.np/blog-product-video-ads-case-study-nepal.html): How Aman Kumar Yadav shapes product ads, festive offers, and commercial films for appliance, retail, food, and lifestyle brands in Nepal.
+- [Faceless AI Documentaries & YouTube Editing Systems](https://aman-yadav.com.np/blog-faceless-documentary-youtube-editing-nepal.html): Inside the research, AI visual storytelling, motion graphics, and packaging workflows Aman Kumar Yadav builds for YouTube creators and documentary channels.
+- [Brand Songs, Jingles & Audio Identity for Businesses](https://aman-yadav.com.np/blog-brand-songs-jingles-ai-audio-nepal.html): How original brand songs, ad jingles, and AI-assisted audio production help businesses stand out across campaigns in Nepal.
+- [Inside 25+ Brand & Creator Collaborations at A-man Creation](https://aman-yadav.com.np/blog-working-with-25-brands-creators-nepal.html): An overview of the industries, websites, films, ads, and digital channels built across 25+ collaborations led by Aman Kumar Yadav in Nepal.
 
 ## Full Article Summaries & FAQs
 
@@ -111,3 +146,60 @@ AI-assisted coding speeds up layout prototyping and boilerplate tasks, but clean
 Whether you need an educational student login portal, a brand showcase with product videos, or an AI-assisted internal workflow, every requirement is assessed for platform fit, security, and maintainability before build.
 #### Easy updates after launch
 A good website should never trap you behind complex edits. Keeping content structured and simple ensures new projects, photos, and articles can go live quickly as your brand grows.
+
+### Product Ads & Commercial Video Production in Nepal (https://aman-yadav.com.np/blog-product-video-ads-case-study-nepal.html)
+#### Built for mobile feeds, not just TV screens
+Most shoppers in Nepal discover products on a phone screen while scrolling Facebook Reels, TikTok, or YouTube Shorts. Across commercial projects at A-man Creation—including multi-campaign work for Cool Breeze Air—every ad starts with how the buyer watches: clear vertical 9:16 framing, crisp product visibility in the first two seconds, and pacing that answers what the product actually does.
+#### Appliance, retail, festive offer, and lifestyle formats
+Depending on what a brand is launching, different commercial formats serve different buying moments across the Nepali market:
+- Product showcase reels: dedicated vertical ads built for Hitachi air conditioners, refrigerators, and washing machines as well as Godrej Eon Valor refrigerators and washers.
+- Festive & combo campaigns: urgent offer creatives such as TCL Dashain Combo Offer, Hitachi Dashain Offer, and Godrej Combo Offer structured around seasonal buying.
+- Brand & concept films: horizontal 16:9 brand films like the Cool Breeze Air Brand Film alongside creative hook spots such as The Yeti concept ad.
+- Commercial promos across sectors: promotional video editing and AI video production for Maxell Computer, Mero Shopping, Swaadilo Foods, Dynamic Life Success, and Lucky Decor Interior.
+#### Pairing AI creative speed with honest product visuals
+AI visual concepts help turn a product brief into memorable scenes without waiting weeks for a studio shoot. At the same time, product dimensions, model features, and offer terms must stay accurate so customers never feel misled when they enquire or buy.
+#### From campaign idea to approved delivery
+Every ad brief defines platform aspect ratios (9:16 vertical, 4:5 feed, or 16:9 widescreen), messaging checkpoints, and commercial music rights upfront. Nothing is published or handed over without client review.
+
+### Faceless AI Documentaries & YouTube Editing Systems (https://aman-yadav.com.np/blog-faceless-documentary-youtube-editing-nepal.html)
+#### Storytelling that holds attention without a presenter on camera
+Faceless documentary and explainer channels rely on research depth, visual rhythm, and clear motion graphics to keep viewers engaged for 10 minutes or more. At A-man Creation, documentary projects range from explainer topics like What Is AI? and historical episodes like Nepal and Colonisation to recurring narrative formats such as What If Nepal? and 2036: Dream or Trap?.
+#### Supporting YouTube creators across niches in Nepal
+Creators rarely struggle because they lack ideas—they fall behind because scripting, editing, maps, and packaging eat up the whole week. Our creator workflows adapt to how each channel works:
+- Documentary & explainer channels: research-backed timelines, maps, archive footage, and sound design built for channels including Khoj Era and Deep Wild.
+- Talking-head & commentary edits: tight retention cuts, B-roll, and visual callouts for episodes spanning 5 Books on Nepali Politics, Financial Planning, Syndicate, and education interviews.
+- Podcast & automotive media: short-form highlights, YouTube Shorts, and Reels cut for Mahesh Bhandari and Gaadi Nepal.
+- Titles & thumbnails: packaged visuals including Animals Antics, Inside a Black Hole, and Is Ambition Enough? matched to each story hook.
+#### Modular or end-to-end creator workflows
+Some creators bring a finished voiceover and want editing plus thumbnails; others want connected support covering topic research, scripting, post-production, metadata preparation, and scheduled publishing.
+#### Keeping the creator's voice intact
+AI tools help gather background notes, organize outlines, or generate illustrative visuals, while human editorial pacing keeps every story authentic to the channel. Every cut goes live only after the creator signs off.
+
+### Brand Songs, Jingles & Audio Identity for Businesses (https://aman-yadav.com.np/blog-brand-songs-jingles-ai-audio-nepal.html)
+#### Why sound makes campaign visuals memorable
+Businesses invest heavily in logos and video ads yet reuse generic background music that blends into every competitor post. Custom audio gives campaigns an instant signature—whether for a festival offer, product launch, or company anniversary film.
+#### Putting a brand song to work across channels
+In the Cool Breeze Air Brand Music Video project, original brand audio was built to carry both a full music video and campaign video storytelling. A single well-structured audio brief can serve multiple touchpoints:
+- Full brand songs: narrative tracks written around your company promise, language, and customer mood.
+- Short advertising jingles: punchy 10-to-30-second hooks for Reels, TikTok ads, YouTube intros, and radio spots.
+- Video & social integration: stems, cut-downs, and synced visuals aligned to beat changes and product reveals.
+- Rights and usage clarity: checking AI audio tool licenses, commercial ad terms, and reference boundaries upfront.
+#### Guiding AI audio with musical direction
+When AI-assisted music workflows are used, clear lyrical phrasing, vocal pronunciation—especially for Nepali and English brand names—and tempo matching matter just as much as the prompt itself.
+#### Scoped honestly around commercial usage
+Before production starts, we align on where the track will run (organic social, paid Meta/YouTube ads, offline events, or websites), confirm commercial rights for the tools involved, and deliver clean approved audio formats.
+
+### Inside 25+ Brand & Creator Collaborations at A-man Creation (https://aman-yadav.com.np/blog-working-with-25-brands-creators-nepal.html)
+#### Breadth across industries without agency layers
+Across 25+ collaborators and organizations, A-man Creation works directly with founders, marketing teams, and independent creators rather than hiding delivery behind layers of account managers. Every brief starts by understanding what the client actually needs shipped.
+#### Selected sectors and deliverables we have built
+The public collaborator roster on aman-yadav.com.np spans distinct sectors in Nepal and international teams:
+- Home appliances & electronics: Cool Breeze Air (brand film, brand music video, Hitachi/Godrej/TCL ads, social posters) and Maxell Computer (promotional commercial video).
+- Education, corporate milestones & web apps: Grace International (20-year anniversary film, 2006–2026 timeline, investment pitch graphics) and Ankit Science Classes (student login and registration website).
+- E-commerce, food & wellness: Mero Shopping (marketing AI video), Swaadilo Foods (promotional video editing), Dynamic Life Success, Lucky Decor Interior, and Brandhub Private Limited.
+- Media agencies, messaging & international teams: Nimbuzz, Mantrini Media, Morikoh Co., Ltd., and digital news creator Jiwan Acharya (R&J).
+- YouTube, films & creator networks: Gaadi Nepal, Khoj Era, Mahesh Bhandari, Deep Wild, Lekali RaY Films, Ashok Limbu, and Shrees Panday alongside fellow creative collaborators.
+#### Privacy-first showcase with verifiable work
+Public portfolio pages show only brand names, approved visuals, and deliverables made together—never private contact details or exaggerated performance claims. Where an organization has its own live website or channel, links point directly to their official presence.
+#### One-to-one accountability from brief to handover
+Whether a team needs one product ad, an anniversary motion-graphics film, an educational portal, or a custom AI workflow, Aman Kumar Yadav stays accountable from the first conversation through final review.

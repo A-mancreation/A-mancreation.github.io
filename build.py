@@ -38,12 +38,21 @@ PERSON_SCHEMA = {
     "knowsAbout": [
         "Artificial Intelligence",
         "AI Creative Production",
-        "AI Agents & Workflow Automation",
-        "AI Video & Filmmaking",
-        "Product Advertising",
-        "Web & App Development",
-        "Digital Marketing",
+        "Custom AI Agents & Workflow Automation",
+        "AI Video Production & Filmmaking",
+        "Product Advertising & Commercial Editing",
+        "YouTube Faceless Documentary Editing",
+        "Web & Application Development",
+        "Brand Songs, Jingles & AI Music",
+        "Graphic Design & Catalogues",
+        "Social Media Management & Digital Marketing",
     ],
+    "hasOccupation": {
+        "@type": "Occupation",
+        "name": "AI Expert, Creative Producer & Web Developer",
+        "occupationLocation": {"@type": "Country", "name": "Nepal"},
+    },
+    "brand": {"@id": f"{SITE}/#organization"},
     "worksFor": {"@id": f"{SITE}/#organization"},
     "email": EMAIL,
     "telephone": "+977-9768907220",
@@ -348,6 +357,23 @@ SERVICES = [
          keys="song songs jingle jingles music audio sound voice brand song radio intro tune lyrics"),
 ]
 BY_KEY = {s["key"]: s for s in SERVICES}
+
+ORG_SCHEMA["hasOfferCatalog"] = {
+    "@type": "OfferCatalog",
+    "name": "A-man Creation Services",
+    "itemListElement": [
+        {
+            "@type": "Offer",
+            "itemOffered": {
+                "@type": "Service",
+                "name": s["name"],
+                "description": s["lead"],
+                "url": page_url(s["file"]),
+            },
+        }
+        for s in SERVICES
+    ],
+}
 
 # ---------------------------------------------------------------- work
 WORK = {
@@ -830,7 +856,29 @@ def clients_page():
     </section>'''
     else:
         body = '''<section class="section cl-sec"><div class="no-samples"><span class="kicker">Coming soon</span><p>The people and brands we've worked with will appear here.</p></div></section>'''
-    return head("Collaborators — Aman Kumar Yadav | A-man Creation", "The brands, creators and teams Aman Kumar Yadav (A-man Creation) has made work with across Nepal and beyond.", path=CL_PAGE, graph=[breadcrumb_schema([("Home", "index.html"), ("Collaborators", CL_PAGE)])]) + header("collaborators") + f'''
+    collaborators_graph = [
+        {
+            "@type": "CollectionPage",
+            "name": "Collaborators & Brands — Aman Kumar Yadav | A-man Creation",
+            "url": page_url(CL_PAGE),
+            "mainEntity": {
+                "@type": "ItemList",
+                "numberOfItems": len(CLIENTS),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": i + 1,
+                        "name": c["name"],
+                        "description": f'{c.get("kind_label", c.get("kind", "Collaborator"))} — {c.get("made", "")}'.strip(" —"),
+                        **({"url": c["link"]} if c.get("link") else {}),
+                    }
+                    for i, c in enumerate(CLIENTS)
+                ],
+            },
+        },
+        breadcrumb_schema([("Home", "index.html"), ("Collaborators", CL_PAGE)]),
+    ]
+    return head("Collaborators — Aman Kumar Yadav | A-man Creation", "The brands, creators and teams Aman Kumar Yadav (A-man Creation) has made work with across Nepal and beyond.", path=CL_PAGE, graph=collaborators_graph) + header("collaborators") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Collaborators</span></nav>
@@ -1133,7 +1181,70 @@ def work_page():
     def btn(cat, label):
         return f'<button type="button" data-filter="{cat}"{" class=on" if cat == "all" else ""}>{e(label)}</button>'
     filters = btn("all", "All work") + btn("video", "Video & ads") + btn("talking", "Talking head") + btn("doc", "Documentary") + btn("editing", "Video editing") + btn("vlog", "Vlogs") + btn("web", "Websites") + btn("design", "Design") + btn("creator", "For creators") + btn("audio", "Brand audio") + btn("ai", "AI & agents") + btn("business", "Research & management")
-    return head("Selected Work — Aman Kumar Yadav | A-man Creation", "Browse websites, product ads, AI video editing and design from Aman Kumar Yadav (A-man Creation) by the kind of support you need.", path="work.html", graph=[breadcrumb_schema([("Home", "index.html"), ("Our work", "work.html")])]) + header("work") + f'''
+    work_items = []
+    for k, w in WORK.items():
+        if w["kind"] == "video":
+            n = w["name"]
+            full_p = f"assets/{n}-full.mp4" if os.path.exists(os.path.join(ROOT, "assets", f"{n}-full.mp4")) else f"assets/{n}.mp4"
+            work_items.append({
+                "@type": "VideoObject",
+                "name": w["title"],
+                "description": f'{w["type"]} by Aman Kumar Yadav (A-man Creation)',
+                "thumbnailUrl": f"{SITE}/assets/{n}.jpg",
+                "contentUrl": f"{SITE}/{full_p}",
+                "uploadDate": "2026-12-06T00:00:00+05:45",
+                "creator": {"@id": f"{SITE}/#aman-kumar-yadav"},
+            })
+        elif w["kind"] == "web":
+            work_items.append({
+                "@type": "WebSite",
+                "name": w["title"],
+                "description": w["alt"],
+                "url": w["url"],
+                "image": f"{SITE}/{w['src']}",
+                "creator": {"@id": f"{SITE}/#aman-kumar-yadav"},
+            })
+        else:
+            item = {
+                "@type": "CreativeWork",
+                "name": w["title"],
+                "description": f'{w["type"]} — {w["alt"]}',
+                "image": f"{SITE}/{w['src']}",
+                "creator": {"@id": f"{SITE}/#aman-kumar-yadav"},
+            }
+            if w.get("url"):
+                item["url"] = w["url"]
+            work_items.append(item)
+    for v in VIDEOS:
+        s = v["slug"]
+        full_p = f"assets/v/{s}-full.mp4" if os.path.exists(os.path.join(ROOT, "assets", "v", f"{s}-full.mp4")) else f"assets/v/{s}.mp4"
+        desc = f'{v["category"]} production by Aman Kumar Yadav (A-man Creation)' + (f' for {v["client"]}' if v.get("client") else "")
+        work_items.append({
+            "@type": "VideoObject",
+            "name": v["title"],
+            "description": desc,
+            "thumbnailUrl": f"{SITE}/assets/v/{s}.jpg",
+            "contentUrl": f"{SITE}/{full_p}",
+            "uploadDate": "2026-12-06T00:00:00+05:45",
+            "creator": {"@id": f"{SITE}/#aman-kumar-yadav"},
+        })
+    work_graph = [
+        {
+            "@type": "CollectionPage",
+            "name": "Selected Work — Aman Kumar Yadav | A-man Creation",
+            "url": page_url("work.html"),
+            "mainEntity": {
+                "@type": "ItemList",
+                "numberOfItems": len(work_items),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "item": it}
+                    for i, it in enumerate(work_items)
+                ],
+            },
+        },
+        breadcrumb_schema([("Home", "index.html"), ("Our work", "work.html")]),
+    ]
+    return head("Selected Work — Aman Kumar Yadav | A-man Creation", "Browse websites, product ads, AI video editing and design from Aman Kumar Yadav (A-man Creation) by the kind of support you need.", path="work.html", graph=work_graph) + header("work") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Our work</span></nav>
@@ -1211,6 +1322,15 @@ def about_page():
     <section class="section" id="photos">
       <div class="head"><span class="kicker rv">Official photos</span><h2 class="rv">Aman Kumar <span class="grad">Yadav.</span></h2><p class="head-note rv">Verified portraits across studio and Nepal outdoor appearances.</p></div>
       <div class="photo-grid">{photo_cards}</div>
+    </section>
+    <section class="section" id="professional-profile">
+      <div class="head"><span class="kicker rv">Professional working profile</span><h2 class="rv">What I build &amp; <span class="grad">work on.</span></h2><p class="head-note rv">Structured professional capabilities and deliverables across A-man Creation in Nepal.</p></div>
+      <div class="grid-2 cards">
+        <article class="card rv"><h3>Role &amp; Focus</h3><p>Founder of A-man Creation in Nepal, leading AI creative production, custom AI workflows, commercial video ads, and digital brand systems as a single point of contact from brief to approval.</p></article>
+        <article class="card rv"><h3>AI Agents &amp; Applied AI</h3><p>Custom AI agent configuration, curated knowledge workflows, AI product visuals, and AI-assisted web development—paired with explicit human review and feasibility testing.</p></article>
+        <article class="card rv"><h3>Video, Documentaries &amp; Audio</h3><p>Vertical 9:16 Reels and TikTok product ads, 16:9 corporate films, faceless AI documentaries, talking-head edits, thumbnails, and original brand songs or jingles.</p></article>
+        <article class="card rv"><h3>Websites &amp; 25+ Collaborations</h3><p>{len(WORK) + len(VIDEOS)} curated work samples and {len(CLIENTS)} public client and creator collaborations spanning appliances, computer retail, education, e-commerce, food, and digital media.</p></article>
+      </div>
     </section>
     <section class="section">
       <div class="head"><span class="kicker rv">The way we approach the work</span><h2 class="rv">What you can <span class="grad">expect.</span></h2></div>
@@ -1395,15 +1515,22 @@ llms_lines = [
     f"- Website: {SITE}/",
     f"- About & Official Photos: {SITE}/about.html",
     f"- AI Creative & Agents Service: {SITE}/services-ai-creative-agents.html",
-    f"- Selected Work (43 projects): {SITE}/work.html",
+    f"- Selected Work ({len(WORK) + len(VIDEOS)} projects): {SITE}/work.html",
     f"- Collaborators ({len(CLIENTS)} clients & creators): {SITE}/{CL_PAGE}",
-    f"- Blog & AI Guides: {SITE}/blog.html",
+    f"- Blog & AI Guides ({len(POSTS)} articles): {SITE}/blog.html",
     f"- Contact: {SITE}/contact.html",
     "- Facebook: https://www.facebook.com/aman.kumar.yadav.113114",
     "- GitHub: https://github.com/A-mancreation",
     "",
+    "## Professional Capabilities",
+    "- Primary Specialty: Top Youth AI Expert in Nepal, Founder of A-man Creation",
+    "- Core Work: Custom AI agent workflows, AI creative & video production, commercial 9:16 Reels/TikTok ads, 16:9 brand films, faceless YouTube documentaries, brand songs & jingles, graphic design & catalogues, responsive SEO websites & portals",
+    "",
     "## Services",
     *[f"- [{s['name']}]({page_url(s['file'])}): {s['lead']}" for s in SERVICES],
+    "",
+    "## Selected Public Collaborations & Work Scope",
+    *[f"- {c['name']} ({c.get('kind_label', c.get('kind', 'Collaborator'))}): {c.get('made', '')}" for c in CLIENTS if c.get("made")],
     "",
     "## AI Guides & Articles",
     *[f"- [{p['title']}]({page_url('blog-' + p['slug'] + '.html')}): {p['summary']}" for p in POSTS],
