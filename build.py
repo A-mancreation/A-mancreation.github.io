@@ -28,8 +28,8 @@ PERSON_SCHEMA = {
     "url": f"{SITE}/",
     "mainEntityOfPage": f"{SITE}/about.html",
     "image": [
-        f"{SITE}/assets/about-photo.jpg",
-        f"{SITE}/assets/me-cutout.webp",
+        f"{SITE}/assets/aman-kumar-yadav-ai-expert-nepal.jpg",
+        f"{SITE}/assets/aman-kumar-yadav-cover.jpg",
         f"{SITE}/assets/aman-kumar-yadav-profile.jpg",
         f"{SITE}/assets/aman-kumar-yadav-outdoor.jpg",
         f"{SITE}/assets/aman-yadav-sunset.jpg",
@@ -118,7 +118,7 @@ def service_schema(s):
     }
 
 def post_schema(p):
-    img = p.get("image") or "assets/about-photo.jpg"
+    img = p.get("image") or "assets/aman-kumar-yadav-ai-expert-nepal.jpg"
     words = sum(
         len(t.split())
         for sec in p.get("sections", [])
@@ -530,7 +530,7 @@ BRAND ='<span class="brand-chip"><span class="brand-icon"><img src="assets/brand
 def mega_items():
     return "".join(f'<a href="{s["file"]}">{icon(s["key"])}<span><b>{e(s["name"])}</b><small>{e(s["short"])}</small></span></a>' for s in SERVICES)
 
-def head(title, desc, path="index.html", boot=False, og_type="website", og_image="assets/brand-logo.png", noindex=False, graph=None, preload_img=None, tags=None):
+def head(title, desc, path="index.html", boot=False, og_type="website", og_image="assets/aman-kumar-yadav-cover.jpg", noindex=False, graph=None, preload_img=None, tags=None):
     # Home page only: hide the first screen before it paints so the cursor intro can build it, then the
     # cursor crew builds each piece as the visitor scrolls. Every other page loads plainly (client's choice).
     boot_js = ('try{var d=document.documentElement;if(!d.classList.contains("static")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("crew-on","building");}}catch(e){}'
@@ -550,14 +550,19 @@ def head(title, desc, path="index.html", boot=False, og_type="website", og_image
         payload = json.dumps({"@context": "https://schema.org", "@graph": merged}, ensure_ascii=False).replace("</", "<\\/")
         ld = f'\n  <script type="application/ld+json">{payload}</script>'
     extra_meta = ""
+    if og_image == "assets/aman-kumar-yadav-cover.jpg":
+        extra_meta += (
+            '\n  <meta property="og:image:width" content="1200">'
+            '\n  <meta property="og:image:height" content="630">'
+        )
     if og_type == "profile":
-        extra_meta = (
+        extra_meta += (
             '\n  <meta property="profile:first_name" content="Aman Kumar">'
             '\n  <meta property="profile:last_name" content="Yadav">'
             '\n  <meta property="profile:username" content="aman.kumar.yadav.113114">'
         )
     elif og_type == "article":
-        extra_meta = '\n  <meta property="article:author" content="Aman Kumar Yadav">'
+        extra_meta += '\n  <meta property="article:author" content="Aman Kumar Yadav">'
         if tags:
             extra_meta += "".join(f'\n  <meta property="article:tag" content="{e(t)}">' for t in tags)
     preload_lcp = f'\n  <link rel="preload" as="image" href="{e(preload_img)}" fetchpriority="high">' if preload_img else ""
@@ -751,7 +756,7 @@ def why_block():
     cards = "".join(f'<article class="card rv"><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in WHY)
     return f'''<section id="why" class="section founder">
       <figure class="founder-photo rv">
-        <img src="assets/about-photo.jpg" alt="Aman Kumar Yadav (Aman Yadav) — Top Youth AI Expert in Nepal" width="900" height="1205" loading="lazy">
+        <img src="assets/aman-kumar-yadav-ai-expert-nepal.jpg" alt="Aman Kumar Yadav (Aman Yadav) — Top Youth AI Expert in Nepal" width="900" height="1200" loading="lazy">
         <figcaption><b>Aman Kumar Yadav</b><span>Top Youth AI Expert · Founder, A-man Creation</span></figcaption>
       </figure>
       <div class="founder-copy">
@@ -775,7 +780,7 @@ def blog_cards_grid(items):
     cards = ""
     for p in items:
         href = f"blog-{p['slug']}.html"
-        img = p.get("image") or "assets/about-photo.jpg"
+        img = p.get("image") or "assets/aman-kumar-yadav-ai-expert-nepal.jpg"
         alt = p.get("image_alt") or p["title"]
         cards += f'''<a href="{e(href)}" class="blog-card rv">
           <span class="media"><img src="{e(img)}" alt="{e(alt)}" loading="lazy"></span>
@@ -926,7 +931,7 @@ def home():
            ("How is AI used in the work?", "AI can support research, creative production and development. Outputs still need review and testing. Technical requirements, content rights, privacy and tool limitations are considered before committing to a project."),
            ("Will I approve content before it goes live?", "Yes. You approve content before publishing. Access permissions and publishing responsibilities are agreed at the start.")]
     home_graph = [PERSON_SCHEMA, ORG_SCHEMA, WEBSITE_SCHEMA, faq_schema(faq)]
-    return head("Aman Kumar Yadav — Top Youth AI Expert in Nepal | A-man", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — AI agents, AI video ads, websites, and brand support.", path="index.html", boot=True, og_image="assets/about-photo.jpg", preload_img="assets/me-cutout.webp", graph=home_graph) + header("home") + f'''
+    return head("Aman Kumar Yadav — Top Youth AI Expert in Nepal | A-man", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — AI agents, AI video ads, websites, and brand support.", path="index.html", boot=True, og_image="assets/aman-kumar-yadav-cover.jpg", preload_img="assets/me-cutout.webp", graph=home_graph) + header("home") + f'''
   <main id="main">
     <button type="button" class="boot-skip" hidden>Skip intro →</button>
     <!-- Hero: copied from the earlier version the client chose (layout, copy and animation) -->
@@ -1279,7 +1284,7 @@ def about_page():
              ("Deliver or go live.", "Handover, publishing and ongoing support according to your scope.")]
     steps = "".join(f'<article class="rv"><b>0{i + 1}</b><h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, (t, d) in enumerate(clear))
     photos = [
-        ("assets/about-photo.jpg", 900, 1205, "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal — Studio portrait", "Studio portrait · Founder, A-man Creation"),
+        ("assets/aman-kumar-yadav-ai-expert-nepal.jpg", 900, 1200, "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal — Official portrait", "Official portrait · Founder, A-man Creation"),
         ("assets/aman-kumar-yadav-profile.jpg", 627, 634, "Aman Kumar Yadav — Official profile portrait", "Profile portrait · Digital creator"),
         ("assets/aman-kumar-yadav-outdoor.jpg", 675, 1200, "Aman Kumar Yadav — Outdoor portrait in Nepal", "Outdoor portrait · Nepal"),
         ("assets/aman-yadav-sunset.jpg", 896, 900, "Aman Yadav — Sunset portrait", "Candid portrait · Aman Yadav"),
@@ -1306,7 +1311,7 @@ def about_page():
         faq_schema(about_faq),
         breadcrumb_schema([("Home", "index.html"), ("About", "about.html")]),
     ]
-    return head("Aman Kumar Yadav — Top Youth AI Expert in Nepal | About", "Meet Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — AI workflows, product ads, design, and websites.", path="about.html", og_type="profile", og_image="assets/about-photo.jpg", graph=about_graph) + header("about") + f'''
+    return head("Aman Kumar Yadav — Top Youth AI Expert in Nepal | About", "Meet Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal and founder of A-man Creation — AI workflows, product ads, design, and websites.", path="about.html", og_type="profile", og_image="assets/aman-kumar-yadav-cover.jpg", graph=about_graph) + header("about") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">About</span></nav>
@@ -1316,7 +1321,7 @@ def about_page():
     </section>
     <section class="section founder">
       <figure class="founder-photo rv">
-        <img src="assets/about-photo.jpg" alt="Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal" width="900" height="1205" loading="lazy">
+        <img src="assets/aman-kumar-yadav-ai-expert-nepal.jpg" alt="Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal" width="900" height="1200" loading="lazy">
         <figcaption><b>Aman Kumar Yadav</b><span>Top Youth AI Expert · Founder, A-man Creation</span></figcaption>
       </figure>
       <div class="founder-copy">
@@ -1423,7 +1428,7 @@ def blog_index_page():
         PERSON_SCHEMA,
         breadcrumb_schema([("Home", "index.html"), ("Blog", "blog.html")]),
     ]
-    return head("AI Blog & Guides in Nepal — Aman Kumar Yadav | A-man", "Practical articles on AI creative workflows, custom AI agents, product ads, and websites in Nepal by Aman Kumar Yadav.", path="blog.html", og_image="assets/about-photo.jpg", graph=blog_graph) + header("blog") + f'''
+    return head("AI Blog & Guides in Nepal — Aman Kumar Yadav | A-man", "Practical articles on AI creative workflows, custom AI agents, product ads, and websites in Nepal by Aman Kumar Yadav.", path="blog.html", og_image="assets/aman-kumar-yadav-cover.jpg", graph=blog_graph) + header("blog") + f'''
   <main id="main">
     <section class="page-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Blog</span></nav>
@@ -1440,7 +1445,7 @@ def blog_index_page():
 
 def blog_post_page(p):
     href = f"blog-{p['slug']}.html"
-    img = p.get("image") or "assets/about-photo.jpg"
+    img = p.get("image") or "assets/aman-kumar-yadav-ai-expert-nepal.jpg"
     alt = p.get("image_alt") or p["title"]
     secs = ""
     for sec in p.get("sections", []):
@@ -1467,7 +1472,7 @@ def blog_post_page(p):
         {secs}
       </div>
       <aside class="author-box rv">
-        <img src="assets/about-photo.jpg" alt="Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal" width="900" height="1205" loading="lazy">
+        <img src="assets/aman-kumar-yadav-ai-expert-nepal.jpg" alt="Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal" width="900" height="1200" loading="lazy">
         <div class="author-info">
           <small>Written by · Top Youth AI Expert in Nepal</small>
           <b>Aman Kumar Yadav</b>
@@ -1687,11 +1692,12 @@ with open(os.path.join(ROOT, "humans.txt"), "w", encoding="utf-8", newline="\n")
 
 PORTRAIT_IMAGES = {
     "index.html": [
-        ("assets/me-cutout.webp", "Aman Kumar Yadav — Top Youth AI Expert in Nepal and founder of A-man Creation"),
-        ("assets/about-photo.jpg", "Aman Kumar Yadav, founder of A-man Creation"),
+        ("assets/aman-kumar-yadav-cover.jpg", "Aman Kumar Yadav — Top Youth AI Expert in Nepal | A-man Creation Cover"),
+        ("assets/aman-kumar-yadav-ai-expert-nepal.jpg", "Aman Kumar Yadav — Top Youth AI Expert in Nepal and founder of A-man Creation"),
     ],
     "about.html": [
-        ("assets/about-photo.jpg", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal — Studio portrait"),
+        ("assets/aman-kumar-yadav-ai-expert-nepal.jpg", "Aman Kumar Yadav (Aman Yadav), Top Youth AI Expert in Nepal — Official portrait"),
+        ("assets/aman-kumar-yadav-cover.jpg", "Aman Kumar Yadav — Official Website Cover | A-man Creation"),
         ("assets/aman-kumar-yadav-profile.jpg", "Aman Kumar Yadav — Official profile portrait"),
         ("assets/aman-kumar-yadav-outdoor.jpg", "Aman Kumar Yadav — Outdoor portrait in Nepal"),
         ("assets/aman-yadav-sunset.jpg", "Aman Yadav — Sunset portrait"),

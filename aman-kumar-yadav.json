@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "person": {
     "@type": "Person",
     "@id": "https://aman-yadav.com.np/#aman-kumar-yadav",
@@ -13,8 +13,8 @@
     "url": "https://aman-yadav.com.np/",
     "mainEntityOfPage": "https://aman-yadav.com.np/about.html",
     "image": [
-      "https://aman-yadav.com.np/assets/about-photo.jpg",
-      "https://aman-yadav.com.np/assets/me-cutout.webp",
+      "https://aman-yadav.com.np/assets/aman-kumar-yadav-ai-expert-nepal.jpg",
+      "https://aman-yadav.com.np/assets/aman-kumar-yadav-cover.jpg",
       "https://aman-yadav.com.np/assets/aman-kumar-yadav-profile.jpg",
       "https://aman-yadav.com.np/assets/aman-kumar-yadav-outdoor.jpg",
       "https://aman-yadav.com.np/assets/aman-yadav-sunset.jpg"
